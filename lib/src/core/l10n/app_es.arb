@@ -2,5 +2,13 @@
   "@@locale": "es",
   "@@last_modified": "2026-03-02",
   "language": "Español",
-  "appTitle": "Poke"
+  "appTitle": "Poke",
+  "text_continue": "Continuar",
+  "text_finish": "Finalizar",
+  "onboarding_step1_title": "Descubre Pokémon",
+  "onboarding_step1_description": "Explora la Pokédex y encuentra tus criaturas favoritas.",
+  "onboarding_step2_title": "Guarda tus favoritos",
+  "onboarding_step2_description": "Añade Pokémon a tu lista y accede cuando quieras.",
+  "onboarding_step3_title": "Comienza tu aventura",
+  "onboarding_step3_description": "Estás listo para explorar. ¡Vamos!"
 }

@@ -1,5 +1,5 @@
 ---
-description: Contexto y estructura del proyecto Poke (Flutter). Refrescar explorando lib/ y assets/ cuando sea relevante.
+description: Contexto y estructura del proyecto Poke (Flutter). Refrescar explorando lib/, assets/ y README.md cuando sea relevante.
 alwaysApply: true
 ---
 
@@ -7,12 +7,26 @@ alwaysApply: true
 
 App Flutter: lista de pokémons favoritos (PokeAPI). Stack: Get (GetxService, Bindings, MVVM), Dio vía ApiService, Hive (HiveService), flutter_dotenv, l10n (es/en), Material.
 
+## De qué trata el proyecto (README.md)
+
+El archivo **README.md** en la raíz del proyecto es la fuente de referencia para entender el propósito y las especificaciones:
+
+- **Propósito:** Aplicación para gestionar una lista de pokémons favoritos (prueba técnica Front End Developer Flutter).
+- **Diseño:** Figma con Flow y Components; ver enlace en README.
+- **Datos:** PokeAPI — lista (`GET /api/v2/pokemon`) e info de pokémon (`GET /api/v2/pokemon/${name}`).
+- **Evaluación:** UI, arquitectura (Clean Architecture), buenas prácticas, unit testing, i18n ES/EN.
+- **Stack detallado:** Flutter, Dio, Get, l10n (ARB), Hive, flutter_dotenv, shimmer, Material; posible migración a Riverpod/Freezed.
+- **Ejecución:** requisitos, `.env`, `flutter pub get`, `flutter gen-l10n`, `flutter run`.
+- **Arquitectura y seguridad:** descripción de capas, estructura de carpetas y buenas prácticas de seguridad en README.
+
+Cuando pregunten "de qué trata el proyecto", "qué hace esta app" o necesites contexto de diseño/API/stack, **consultar README.md** primero.
+
 ## Refrescar contexto
 
 Cuando el usuario pida algo que dependa de la estructura actual del proyecto (nuevas pantallas, rutas, assets, imports, “cómo está organizado”, “qué hay en…”), **antes de asumir**:
 
 1. **Explorar** `lib/` y, si aplica, `assets/`: usar `Glob` o `Grep` para listar archivos/carpetas actuales.
-2. **Leer** los archivos clave que afecten la tarea (rutas, vistas, constants, services, pubspec) para no usar rutas, nombres o carpetas obsoletas.
+2. **Leer** los archivos clave que afecten la tarea: **README.md** (propósito, diseño, API, stack), rutas, vistas, constants, services, pubspec — para no usar rutas, nombres o carpetas obsoletas.
 
 Así el asistente trabaja siempre con el estado **actual** del repo, no con una foto fija.
 

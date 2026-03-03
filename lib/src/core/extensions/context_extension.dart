@@ -38,12 +38,6 @@ extension ContextExtension on BuildContext {
   bool get isPortrait =>
       MediaQuery.of(this).orientation == Orientation.portrait;
 
-  /// Acceso al **width** del Mediaquery
-  double get width => MediaQuery.of(this).size.width;
-
-  /// Acceso al **height** del Mediaquery
-  double get height => MediaQuery.of(this).size.height;
-
   /// Localizaciones de la app
   /// ```dart
   /// context.l10n.appTitle;
