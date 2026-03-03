@@ -5,29 +5,45 @@ alwaysApply: true
 
 # Proyecto Poke — Contexto actualizado
 
-App Flutter: lista de pokémons favoritos (PokeAPI). Stack: Dio, Get, Riverpod (README), Freezed, Material, l10n (es/en), Hive, flutter_dotenv.
+App Flutter: lista de pokémons favoritos (PokeAPI). Stack: Get (GetxService, Bindings, MVVM), Dio vía ApiService, Hive (HiveService), flutter_dotenv, l10n (es/en), Material.
 
 ## Refrescar contexto
 
 Cuando el usuario pida algo que dependa de la estructura actual del proyecto (nuevas pantallas, rutas, assets, imports, “cómo está organizado”, “qué hay en…”), **antes de asumir**:
 
 1. **Explorar** `lib/` y, si aplica, `assets/`: usar `Glob` o `Grep` para listar archivos/carpetas actuales.
-2. **Leer** los archivos clave que afecten la tarea (rutas, vistas, constants, pubspec) para no usar rutas, nombres o carpetas obsoletas.
+2. **Leer** los archivos clave que afecten la tarea (rutas, vistas, constants, services, pubspec) para no usar rutas, nombres o carpetas obsoletas.
 
 Así el asistente trabaja siempre con el estado **actual** del repo, no con una foto fija.
+
+## Inicialización en main.dart
+
+- `main()` async: `WidgetsFlutterBinding.ensureInitialized()` → `dotenv.load(fileName: '.env')` → `Get.putAsync(() => HiveService().init())` → `Get.putAsync(() => ApiService().init())` → `runApp(MyApp())`.
+- **ApiService** y **HiveService** son GetxService registrados en main; no se crean en los Bindings. Los Bindings usan `Get.find<ApiService>()` y `Get.find<HiveService>()` cuando un repo o servicio de pantalla los necesite.
+
+## Servicios base (registrados en main)
+
+- **ApiService** (`lib/src/data/services/api/api_service.dart`): GetxService, `init()` devuelve `Future<ApiService>`, configura Dio con `AppEnvironment.apiPoke`, timeouts 50s. Métodos: `get(path, queryParameters)`, `post(path, data)`, `put(path, data)`.
+- **HiveService** (`lib/src/data/services/local/hive_services.dart`): GetxService, `init()` con `Hive.initFlutter()` y `Hive.openBox("poke_box")`. Getter/setter `allPokemons` (key `all_pokemons`, json encode/decode).
 
 ## Estructura de referencia (puede cambiar)
 
 - **lib/**  
-  - `main.dart`  
-  - `src/core/` — constants (`app_global`, `app_icons`, `app_environment`), `l10n/` (app_en.arb, app_es.arb), `routing/` (app_route, app_pages)  
-  - `src/ui/views/` — home, region, favorites, profile; barrel `views.dart`
-- **assets/** — `fonts/` (Poppins, app_icons), `images/`, `svgs/` (pokemon, onboarding, etc.)
+  - `main.dart` — inicializa dotenv, HiveService, ApiService y runApp.
+  - `src/core/` — constants (`app_global`, `app_icons`, `app_environment`), `l10n/`, `routing/` (app_route, app_pages).
+  - `src/data/` — `repositories/` (ej. splash_repository), `services/api/` (api_service.dart base + api_*_service por pantalla), `services/local/` (hive_services.dart).
+  - `src/ui/views/` — splash (MVVM: view, view_model, binding), home, region, favorites, profile.
+- **assets/** — `fonts/` (Poppins, app_icons), `images/`, `svgs/` (pokemon, etc.).
 
-Rutas: `AppRoute` (home, region, favorites, profile). Vistas exportadas en `lib/src/ui/views/views.dart`.
+## Convenciones de código (aprendidas)
 
-## Convenciones
+- **Servicios de API por pantalla:** en `lib/src/data/services/api/`. Reciben **ApiService** (no Dio): `ApiSplashService(ApiService api)`. Secciones con `///-| METHODs |-///`.
+- **Repositorios:** en `lib/src/data/repositories/`. Reciben el servicio de API de la pantalla u otros deps; el Binding inyecta con `Get.find<>()`.
+- **Bindings:** no registrar Dio ni ApiService (ya están en main). Orden: SERVICES (api_*_service) → REPOSITORIES → VIEWMODELS. Comentarios de sección: `///| SERVICES |-///`, `///| REPOSITORIES |-///`, `///| VIEWMODELS |-///`.
+- **Rutas:** GetPage en `AppPage.routes`; rutas en `AppRoute`. Por ahora solo Splash activo (welcome/pokemonDetail comentados).
+
+## Convenciones generales
 
 - Respuestas en **español**.
-- Código nuevo que toque rutas o vistas: alinear con `AppRoute`, `AppPages` y la carpeta `lib/src/`.
+- Código nuevo: alinear con `AppRoute`, `AppPage`, `lib/src/`, y uso de ApiService/HiveService desde main.
 - Traducciones: solo **app_en.arb** y **app_es.arb** (regla `traducciones-arb.mdc`).
