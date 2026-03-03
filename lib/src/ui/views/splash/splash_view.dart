@@ -1,4 +1,6 @@
+import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/views/splash/splash_view_model.dart';
+import 'package:poke/src/ui/widgets/poke_loader_widget.dart';
 import 'package:flutter/material.dart';
 
 class SplashView extends StatelessWidget {
@@ -8,15 +10,9 @@ class SplashView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: context.color.surface,
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(Icons.catching_pokemon, size: 80, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 24),
-            CircularProgressIndicator(color: Theme.of(context).colorScheme.primary),
-          ],
-        ),
+        child: PokeLoaderWidget(),
       ),
     );
   }

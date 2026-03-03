@@ -1,4 +1,3 @@
-import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/core/constants/colors_enum.dart';
 import 'package:flutter/material.dart';
 
@@ -7,10 +6,12 @@ abstract class AppTheme {
     return ThemeData(
       fontFamily: "AppFont",
       useMaterial3: true,
-      brightness: brightness,
       splashColor: Colors.transparent,
-      colorSchemeSeed: AppColors.primary,
-      scaffoldBackgroundColor: context.color.surface,
+      colorScheme: ColorScheme.fromSeed(
+        brightness: brightness,
+        seedColor: AppColors.primary,
+        dynamicSchemeVariant: .rainbow,
+      ),
       carouselViewTheme: CarouselViewThemeData(
         shape: RoundedSuperellipseBorder(borderRadius: .circular(28.0)),
       ),

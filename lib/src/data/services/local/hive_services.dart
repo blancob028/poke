@@ -9,6 +9,7 @@ class HiveService extends GetxService {
 
   /// Keys for the box
   static const String _keyAllPokemons = 'all_pokemons';
+  static const String _keyShowWelcome = 'show_welcome';
 
   Future<HiveService> init() async {
     try {
@@ -24,7 +25,10 @@ class HiveService extends GetxService {
     return this;
   }
 
-  /// Lista de todos los colaboradores en los servicios
+  bool get showWelcome => _box.get(_keyShowWelcome, defaultValue: true);
+  set showWelcome(bool val) => _box.put(_keyShowWelcome, val);
+
+  /// Lista de todos los primeros 20 pokémons
   List<Map<String, dynamic>> get allPokemons {
     final res = _box.get(_keyAllPokemons, defaultValue: null);
     return res != null

@@ -26,8 +26,8 @@ class ApiService extends GetxService {
     return this;
   }
 
-  Future<Response> get(String path, {Map<String, dynamic>? queryParameters}) async {
-    return await _dio.get(path, queryParameters: queryParameters);
+  Future<Response> get(String path, {Map<String, dynamic>? query}) async {
+    return await _dio.get(path, queryParameters: query);
   }
 
   Future<Response> post(String path, {Map<String, dynamic>? data}) async {
