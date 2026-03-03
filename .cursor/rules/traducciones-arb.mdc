@@ -1,0 +1,50 @@
+---
+description: Cómo agregar traducciones en los archivos ARB (español e inglés; descripción solo en app_en.arb).
+globs: "**/lib/src/core/l10n/*.arb"
+alwaysApply: true
+---
+
+# Traducciones ARB — Poke (ES / EN)
+
+Cuando el usuario pida **agregar una traducción** (ej. "agregar traducción de 'hola mundo'", "añadir key X en todos los idiomas"), seguir esto.
+
+## Archivos a modificar (solo dos idiomas)
+
+- `lib/src/core/l10n/app_en.arb` (inglés)
+- `lib/src/core/l10n/app_es.arb` (español)
+
+Cada nuevo key debe añadirse en **ambos** archivos, con el texto en el idioma correspondiente.
+
+## Posición del nuevo key (dinámica)
+
+- **La posición es dinámica:** insertar **siempre después del último key que actualmente tenga descripción** en `app_en.arb`. A medida que se agregan traducciones, ese "último key con descripción" puede cambiar; cada nuevo key debe ir justo después del que en ese momento sea el último con descripción.
+- **Cómo ubicar:** en `app_en.arb`, buscar el último par `"key": "valor"` que va seguido de un bloque `"@key": { "description": "..." }`. Insertar el nuevo key (y en app_en.arb su bloque `@key` con description) **inmediatamente después** de ese bloque.
+- En **app_es.arb** no hay bloques `@key`; insertar la línea `"nuevo_key": "valor"` después de la **misma key por nombre** (la que en app_en.arb es el último key con descripción), manteniendo el mismo orden de keys que en app_en.arb.
+
+Ejemplo de posición (el "último con descripción" puede ser distinto según cuántas traducciones ya existan):
+
+```json
+    "ultimo_key_con_descripcion": "...",
+    "@ultimo_key_con_descripcion": { "description": "..." },   // solo en app_en.arb
+    "nuevo_key": "Traducción en este idioma",
+    "@nuevo_key": { "description": "Descripción en inglés" },   // SOLO en app_en.arb
+    "siguiente_key_sin_descripcion": "...",
+```
+
+## Reglas por archivo
+
+| Archivo     | Formato |
+|------------|---------|
+| **app_en.arb** | Incluir **siempre** el bloque `"@key": { "description": "..." }` después del key (descripción en inglés, breve y clara). |
+| **app_es.arb** | Solo `"key": "valor"`. **No** agregar bloques `@key` con description. |
+
+## Key y nombres
+
+- Usar **snake_case** para el nombre del key (ej. `hello_world`, `game_title`).
+- Si el usuario no da nombre, derivarlo del texto (ej. "hola mundo" → `hello_world` o `hola_mundo` según contexto del proyecto).
+
+## Resumen
+
+1. Definir key en snake_case y valor en cada idioma (en y es).
+2. En **app_en.arb**: localizar el **último** key que tiene bloque `@key` con `description`; insertar el nuevo key + su bloque `@key` con description **justo después** de ese bloque (posición dinámica, no un key fijo).
+3. En **app_es.arb**: insertar solo `"key": "valor"` después de la línea del mismo key que en app_en.arb es el último con descripción, para mantener el mismo orden.

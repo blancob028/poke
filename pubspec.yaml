@@ -1,0 +1,83 @@
+name: poke
+description: "Aplicación Flutter para gestionar una lista de pokémons favoritos. Prueba técnica para Front End Developer (Flutter)."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+# Dependencies specify other packages that your package needs in order to work.
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  dio: ^5.9.1
+  get: ^4.7.3
+  intl: ^0.20.2
+  shimmer: ^3.0.0
+  hive_ce: ^2.19.3
+  flutter_dotenv: ^6.0.0
+  hive_ce_flutter: ^2.3.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  # The "flutter_lints" package below contains a set of recommended lints to encourage good coding practices.
+  flutter_lints: ^6.0.0
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+# The following section is specific to Flutter packages.
+flutter:
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # Enable generation of localized Strings from arb files.
+  generate: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/images/
+    - assets/svgs/
+    - assets/svgs/pokemon/
+    - .env
+
+  # To add custom fonts to your application, add a fonts section here,
+  fonts:
+    # Icons
+    - family:  AppIcons
+      fonts:
+        - asset: assets/fonts/app_icons.ttf
+    
+    # App Typography
+    - family: AppFont
+      fonts:
+        - asset: assets/fonts/poppins/poppins_thin.ttf
+          weight: 100
+        - asset: assets/fonts/poppins/poppins_extra_light.ttf
+          weight: 200
+        - asset: assets/fonts/poppins/poppins_light.ttf
+          weight: 300
+        - asset: assets/fonts/poppins/poppins_regular.ttf
+          weight: 400
+        - asset: assets/fonts/poppins/poppins_medium.ttf
+          weight: 500
+        - asset: assets/fonts/poppins/poppins_semi_bold.ttf
+          weight: 600
+        - asset: assets/fonts/poppins/poppins_bold.ttf
+          weight: 700
+        - asset: assets/fonts/poppins/poppins_extra_bold.ttf
+          weight: 800
+        - asset: assets/fonts/poppins/poppins_black.ttf
+          weight: 900

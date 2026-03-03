@@ -1,0 +1,33 @@
+---
+description: Contexto y estructura del proyecto Poke (Flutter). Refrescar explorando lib/ y assets/ cuando sea relevante.
+alwaysApply: true
+---
+
+# Proyecto Poke — Contexto actualizado
+
+App Flutter: lista de pokémons favoritos (PokeAPI). Stack: Dio, Get, Riverpod (README), Freezed, Material, l10n (es/en), Hive, flutter_dotenv.
+
+## Refrescar contexto
+
+Cuando el usuario pida algo que dependa de la estructura actual del proyecto (nuevas pantallas, rutas, assets, imports, “cómo está organizado”, “qué hay en…”), **antes de asumir**:
+
+1. **Explorar** `lib/` y, si aplica, `assets/`: usar `Glob` o `Grep` para listar archivos/carpetas actuales.
+2. **Leer** los archivos clave que afecten la tarea (rutas, vistas, constants, pubspec) para no usar rutas, nombres o carpetas obsoletas.
+
+Así el asistente trabaja siempre con el estado **actual** del repo, no con una foto fija.
+
+## Estructura de referencia (puede cambiar)
+
+- **lib/**  
+  - `main.dart`  
+  - `src/core/` — constants (`app_global`, `app_icons`, `app_environment`), `l10n/` (app_en.arb, app_es.arb), `routing/` (app_route, app_pages)  
+  - `src/ui/views/` — home, region, favorites, profile; barrel `views.dart`
+- **assets/** — `fonts/` (Poppins, app_icons), `images/`, `svgs/` (pokemon, onboarding, etc.)
+
+Rutas: `AppRoute` (home, region, favorites, profile). Vistas exportadas en `lib/src/ui/views/views.dart`.
+
+## Convenciones
+
+- Respuestas en **español**.
+- Código nuevo que toque rutas o vistas: alinear con `AppRoute`, `AppPages` y la carpeta `lib/src/`.
+- Traducciones: solo **app_en.arb** y **app_es.arb** (regla `traducciones-arb.mdc`).

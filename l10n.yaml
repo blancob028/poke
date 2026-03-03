@@ -1,0 +1,19 @@
+# Directorio con los archivos ARB (solo español e inglés)
+arb-dir: lib/src/core/l10n
+
+# Archivo plantilla para la generación
+template-arb-file: app_en.arb
+
+# Archivo de salida generado
+output-localization-file: app_localizations.dart
+
+# Locales soportados (solo 2 idiomas)
+preferred-supported-locales:
+  - en
+  - es
+
+# Evita null check al acceder a mensajes
+nullable-getter: false
+
+# Directorio de salida del código generado
+output-dir: lib/src/core/l10n/gen

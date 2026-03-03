@@ -1,0 +1,12 @@
+{
+  "@@locale": "en",
+  "@@last_modified": "2026-03-02",
+  "language": "English",
+  "@language": {
+    "description": "The language of the application"
+  },
+  "appTitle": "Poke",
+  "@appTitle": {
+    "description": "Application title."
+  }
+}
