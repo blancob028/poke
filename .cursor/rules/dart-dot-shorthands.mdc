@@ -1,0 +1,51 @@
+---
+description: Uso de dot shorthands en Dart (3.10+) para enums, constructores y miembros estáticos
+globs: **/*.dart
+alwaysApply: false
+---
+
+# Dart Dot Shorthands
+
+Usar la sintaxis **dot shorthand** (`.foo`) cuando el compilador pueda inferir el tipo por contexto. Requiere Dart 3.10+ (revisar `sdk` en `pubspec.yaml`).
+
+## Cuándo usarlos
+
+- **Enums**: en asignaciones y `switch` donde el tipo del enum es obvio.
+- **Constructores nombrados**: `.origin()` en lugar de `Point.origin()` cuando el tipo esperado es `Point`.
+- **Constructores sin nombre**: `.new()` cuando el tipo está declarado (p. ej. `ScrollController _controller = .new();`).
+- **Miembros estáticos**: `.parse('80')` en lugar de `int.parse('80')` cuando el contexto espera `int`.
+
+## Ejemplos
+
+```dart
+// Enums
+Status currentStatus = .running;  // En lugar de Status.running
+return switch (level) {
+  .debug => 'gray',
+  .info => 'blue',
+  .warning => 'orange',
+  .error => 'red',
+};
+
+// Constructores nombrados
+Point origin = .origin();
+List<int> list = .filled(5, 0);
+
+// Constructor sin nombre (cuando el tipo está declarado)
+final ScrollController _scrollController = .new();
+final GlobalKey<ScaffoldMessengerState> scaffoldKey = .new();
+
+// Estáticos
+int port = .parse('8080');
+```
+
+## Limitaciones (no usar dot shorthand)
+
+- **Comparaciones**: el shorthand debe ir a la **derecha** de `==` o `!=` (p. ej. `myColor == .green` ✓; `.red == myColor` ✗).
+- **Inicio de sentencia**: una expresión no puede empezar por `.` si no hay contexto de tipo (p. ej. `.log('Hello');` como sentencia suelta ✗).
+- **Tipos union**: con `T?` o `FutureOr<T>` el soporte es limitado; en dudas, usar el nombre completo del tipo.
+- **Contexto perdido**: si se hace cast a `Object` o se usa una expresión compleja a la derecha de `==`, no usar dot shorthand.
+
+## Resumen
+
+Preferir dot shorthands para hacer el código más conciso cuando el tipo es claro por contexto; en caso de ambigüedad o en comparaciones asimétricas, usar el nombre completo del tipo (p. ej. `Status.running`, `int.parse(...)`).

@@ -117,10 +117,10 @@ class _BuildBottomNavigationBar extends StatelessWidget {
                             ],
                             TextWidget(
                               items[i]['label']?.toString() ?? '',
-                              fontWeight: .w500,
+                              fontWeight: isSelected ? .w600 : .w500,
                               style: context.font.bodySmall,
                               color: isSelected
-                                  ? context.color.primary.withValues(alpha: .7)
+                                  ? context.color.primary
                                   : context.color.onSurface.withValues(
                                       alpha: .7,
                                     ),

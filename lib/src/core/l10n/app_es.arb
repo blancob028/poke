@@ -12,5 +12,7 @@
   "pokedex": "Pokedex",
   "regions": "Regiones",
   "favorites": "Favoritos",
-  "profile": "Perfil"
+  "profile": "Perfil",
+  "coming_soon_title": "¡Muy pronto disponible!",
+  "coming_soon_description": "Estamos trabajando para traerte esta sección. Vuelve más adelante para descubrir todas las novedades."
 }

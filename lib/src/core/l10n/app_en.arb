@@ -48,5 +48,13 @@
   "profile": "Profile",
   "@profile": {
     "description": "Main tab: Profile."
+  },
+  "coming_soon_title": "Coming soon!",
+  "@coming_soon_title": {
+    "description": "Title for a section that is not yet available."
+  },
+  "coming_soon_description": "We're working to bring you this section. Check back later to discover all the new features.",
+  "@coming_soon_description": {
+    "description": "Description for a section that is not yet available."
   }
 }
