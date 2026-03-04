@@ -1,9 +1,9 @@
-import 'package:poke/src/data/repositories/pokemon_detail_repository.dart';
+import 'package:poke/src/data/repositories/detail_repository.dart';
 import 'package:get/get.dart';
 
-class PokemonDetailViewModel extends GetxController {
-  PokemonDetailViewModel(PokemonDetailRepository repo) : _repo = repo;
-  final PokemonDetailRepository _repo;
+class DetailViewModel extends GetxController {
+  DetailViewModel(DetailRepository repo) : _repo = repo;
+  final DetailRepository _repo;
 
   ///-| CONTROLLERS |-///
 

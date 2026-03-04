@@ -8,5 +8,9 @@
   "onboarding_step1_title": "Todos los Pokémon en\nun solo lugar",
   "onboarding_step1_description": "Accede a una amplia lista de Pokémon de todas las generaciones creadas por Nintendo",
   "onboarding_step2_title": "Mantén tu Pokédex\nactualizada",
-  "onboarding_step2_description": "Regístrate y guarda tu perfil, Pokémon favoritos, configuraciones y mucho más en la aplicación"
+  "onboarding_step2_description": "Regístrate y guarda tu perfil, Pokémon favoritos, configuraciones y mucho más en la aplicación",
+  "pokedex": "Pokedex",
+  "regions": "Regiones",
+  "favorites": "Favoritos",
+  "profile": "Perfil"
 }

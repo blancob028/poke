@@ -32,5 +32,21 @@
   "onboarding_step2_description": "Sign up and save your profile, favorite Pokémon, settings and more in the app.",
   "@onboarding_step2_description": {
     "description": "Description for onboarding step 2."
+  },
+  "pokedex": "Pokedex",
+  "@pokedex": {
+    "description": "Main tab: Pokedex."
+  },
+  "regions": "Regions",
+  "@regions": {
+    "description": "Main tab: Regions."
+  },
+  "favorites": "Favorites",
+  "@favorites": {
+    "description": "Main tab: Favorites."
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Main tab: Profile."
   }
 }

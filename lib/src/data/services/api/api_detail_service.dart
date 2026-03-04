@@ -1,7 +1,7 @@
 import 'package:poke/src/data/services/api/api_service.dart';
 
-class ApiPokemonDetailService {
-  ApiPokemonDetailService(ApiService api) : _api = api;
+class ApiDetailService {
+  ApiDetailService(ApiService api) : _api = api;
   final ApiService _api;
 
   ///| METHODS |-///

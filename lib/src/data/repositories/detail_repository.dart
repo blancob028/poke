@@ -1,8 +1,8 @@
-import 'package:poke/src/data/services/api/api_pokemon_detail_service.dart';
+import 'package:poke/src/data/services/api/api_detail_service.dart';
 
-class PokemonDetailRepository {
-  PokemonDetailRepository(ApiPokemonDetailService api) : _api = api;
-  final ApiPokemonDetailService _api;
+class DetailRepository {
+  DetailRepository(ApiDetailService api) : _api = api;
+  final ApiDetailService _api;
 
   ///| METHODS |-///
   Future<Map<String, dynamic>> getPokemon(String name) async {

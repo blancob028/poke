@@ -1,7 +1,7 @@
+import 'package:poke/src/ui/views/others/splash/splash_view_model.dart';
 import 'package:poke/src/data/services/api/api_splash_service.dart';
 import 'package:poke/src/data/repositories/splash_repository.dart';
 import 'package:poke/src/data/services/local/hive_services.dart';
-import 'package:poke/src/ui/views/splash/splash_view_model.dart';
 import 'package:poke/src/data/services/api/api_service.dart';
 import 'package:get/get.dart';
 

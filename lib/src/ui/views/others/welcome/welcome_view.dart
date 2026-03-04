@@ -1,4 +1,4 @@
-import 'package:poke/src/ui/views/welcome/welcome_view_model.dart';
+import 'package:poke/src/ui/views/others/welcome/welcome_view_model.dart';
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/widgets/text_button_widget.dart';
 import 'package:poke/src/ui/widgets/text_widget.dart';

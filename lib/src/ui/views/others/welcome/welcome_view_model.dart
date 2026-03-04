@@ -1,5 +1,5 @@
-import 'package:poke/src/core/constants/app_assets.dart';
 import 'package:poke/src/data/repositories/welcome_repository.dart';
+import 'package:poke/src/core/constants/app_assets.dart';
 import 'package:poke/src/core/routing/app_route.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
