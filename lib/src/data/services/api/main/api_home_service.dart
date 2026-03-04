@@ -5,4 +5,13 @@ class ApiHomeService {
   final ApiService _api;
 
   ///-| METHODs |-///
+  Future<dynamic> getPokemons() async {
+    final res = await _api.get('/api/v2/pokemon', query: {'limit': 20});
+    return res.data;
+  }
+
+  Future<dynamic> getPokemonDetail(String name) async {
+    final res = await _api.get('/api/v2/pokemon/$name');
+    return res.data;
+  }
 }

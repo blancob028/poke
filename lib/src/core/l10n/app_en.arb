@@ -60,5 +60,101 @@
   "search_pokemon": "Search Pokémon",
   "@search_pokemon": {
     "description": "Search hint or label for Pokémon."
+  },
+  "error_title": "Something went wrong...",
+  "@error_title": {
+    "description": "Generic error title."
+  },
+  "error_connection_message": "We couldn't load the information right now. Check your connection or try again later.",
+  "@error_connection_message": {
+    "description": "Message when load fails due to connection or server."
+  },
+  "search_empty_message": "We didn't find what you were looking for, try again.",
+  "@search_empty_message": {
+    "description": "Message when search has no results."
+  },
+  "type_normal": "Normal",
+  "@type_normal": {
+    "description": "Pokémon type: Normal."
+  },
+  "type_fighting": "Fighting",
+  "@type_fighting": {
+    "description": "Pokémon type: Fighting."
+  },
+  "type_flying": "Flying",
+  "@type_flying": {
+    "description": "Pokémon type: Flying."
+  },
+  "type_poison": "Poison",
+  "@type_poison": {
+    "description": "Pokémon type: Poison."
+  },
+  "type_ground": "Ground",
+  "@type_ground": {
+    "description": "Pokémon type: Ground."
+  },
+  "type_rock": "Rock",
+  "@type_rock": {
+    "description": "Pokémon type: Rock."
+  },
+  "type_bug": "Bug",
+  "@type_bug": {
+    "description": "Pokémon type: Bug."
+  },
+  "type_ghost": "Ghost",
+  "@type_ghost": {
+    "description": "Pokémon type: Ghost."
+  },
+  "type_steel": "Steel",
+  "@type_steel": {
+    "description": "Pokémon type: Steel."
+  },
+  "type_fire": "Fire",
+  "@type_fire": {
+    "description": "Pokémon type: Fire."
+  },
+  "type_water": "Water",
+  "@type_water": {
+    "description": "Pokémon type: Water."
+  },
+  "type_grass": "Grass",
+  "@type_grass": {
+    "description": "Pokémon type: Grass."
+  },
+  "type_electric": "Electric",
+  "@type_electric": {
+    "description": "Pokémon type: Electric."
+  },
+  "type_psychic": "Psychic",
+  "@type_psychic": {
+    "description": "Pokémon type: Psychic."
+  },
+  "type_ice": "Ice",
+  "@type_ice": {
+    "description": "Pokémon type: Ice."
+  },
+  "type_dragon": "Dragon",
+  "@type_dragon": {
+    "description": "Pokémon type: Dragon."
+  },
+  "type_dark": "Dark",
+  "@type_dark": {
+    "description": "Pokémon type: Dark."
+  },
+  "type_fairy": "Fairy",
+  "@type_fairy": {
+    "description": "Pokémon type: Fairy."
+  },
+  "type_stellar": "Stellar",
+  "@type_stellar": {
+    "description": "Pokémon type: Stellar."
+  },
+  "type_unknown": "Unknown",
+  "@type_unknown": {
+    "description": "Pokémon type: Unknown."
+  },
+  "type_shadow": "Shadow",
+  "@type_shadow": {
+    "description": "Pokémon type: Shadow."
   }
 }

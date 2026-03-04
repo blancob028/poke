@@ -5,11 +5,19 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
+/// Decodifica JSON en un isolate (función top-level para que sea sendable).
+List<Map<String, dynamic>> _decodeJson(dynamic value) {
+  return List<Map<String, dynamic>>.from(json.decode(value));
+}
+
+/// Codifica la lista a JSON en un isolate (función top-level para que sea sendable).
+String _encodeJson(List<Map<String, dynamic>> value) => json.encode(value);
+
 class HiveService extends GetxService {
   late Box _box;
 
   /// Keys for the box
-  static const String _keyAllPokemons = 'all_pokemons';
+  static const String _keyAllPokemons = 'all_pokemon';
   static const String _keyShowWelcome = 'show_welcome';
 
   Future<HiveService> init() async {
@@ -35,22 +43,24 @@ class HiveService extends GetxService {
 
   /// Lista de todos los primeros 20 pokémons (decode en isolate).
   Future<List<Map<String, dynamic>>> getAllPokemons() async {
-    final res = _box.get(_keyAllPokemons, defaultValue: null);
-    return compute(_decodeJson, res);
+    try {
+      final res = _box.get(_keyAllPokemons, defaultValue: null);
+      return res != null
+          ? await compute<dynamic, List<Map<String, dynamic>>>(_decodeJson, res)
+          : <Map<String, dynamic>>[];
+    } catch (_) {
+      return <Map<String, dynamic>>[];
+    }
   }
 
   /// Guarda la lista de pokémons (encode en isolate).
   Future<void> setAllPokemons(List<Map<String, dynamic>> val) async {
-    final encoded = await compute(_encodeJson, val);
-    _box.put(_keyAllPokemons, encoded);
+    try {
+      final encoded = await compute<List<Map<String, dynamic>>, String>(
+        _encodeJson,
+        val,
+      );
+      _box.put(_keyAllPokemons, encoded);
+    } catch (_) {}
   }
-
-  /// Decodifica JSON en un isolate (para no bloquear el main thread).
-  List<Map<String, dynamic>> _decodeJson(dynamic value) {
-    if (value == null) return <Map<String, dynamic>>[];
-    return List<Map<String, dynamic>>.from(json.decode(value));
-  }
-
-  /// Codifica la lista a JSON en un isolate (para no bloquear el main thread).
-  String _encodeJson(List<Map<String, dynamic>> value) => json.encode(value);
 }

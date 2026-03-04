@@ -1,8 +1,42 @@
 import 'package:poke/src/data/services/api/main/api_home_service.dart';
+import 'package:poke/src/data/services/local/hive_services.dart';
 
 class HomeRepository {
-  HomeRepository({required ApiHomeService api}) : _api = api;
+  HomeRepository({required ApiHomeService api, required HiveService hive})
+    : _api = api,
+      _hive = hive;
   final ApiHomeService _api;
+  final HiveService _hive;
 
   ///-| METHODs |-///
+  Future<List<Map<String, dynamic>>> getLocalPokemons() async {
+    return await _hive.getAllPokemons();
+  }
+
+  Future<List<Map<String, dynamic>>> getPokemons() async {
+    try {
+      final res = await _api.getPokemons();
+
+      final rawResults = res['results'];
+      final results = rawResults is List
+          ? rawResults.whereType<Map<String, dynamic>>().toList()
+          : <Map<String, dynamic>>[];
+
+      if (results.isEmpty) return <Map<String, dynamic>>[];
+      final allNames = results
+          .map<String?>((e) => e['name']?.toString())
+          .whereType<String>()
+          .toList();
+
+      final details = await Future.wait(
+        allNames.map((name) => _api.getPokemonDetail(name)).toList(),
+      );
+
+      final items = details.whereType<Map<String, dynamic>>().toList();
+      if (items.isNotEmpty) await _hive.setAllPokemons(items);
+      return items;
+    } catch (_) {
+      return <Map<String, dynamic>>[];
+    }
+  }
 }
