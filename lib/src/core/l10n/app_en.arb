@@ -56,5 +56,9 @@
   "coming_soon_description": "We're working to bring you this section. Check back later to discover all the new features.",
   "@coming_soon_description": {
     "description": "Description for a section that is not yet available."
+  },
+  "search_pokemon": "Search Pokémon",
+  "@search_pokemon": {
+    "description": "Search hint or label for Pokémon."
   }
 }

@@ -12,8 +12,7 @@ class TextWidget extends StatelessWidget {
     this.style,
     this.textScale = 1.0,
     this.lineHeight,
-    this.textAlign = TextAlign.start,
-    this.shadows,
+    this.textAlign = .start,
     this.overflow,
     this.fontWeight,
     this.decoration,
@@ -27,7 +26,6 @@ class TextWidget extends StatelessWidget {
   final double textScale;
   final double? lineHeight;
   final TextAlign textAlign;
-  final List<Shadow>? shadows;
   final TextOverflow? overflow;
   final FontWeight? fontWeight;
   final TextDecoration? decoration;
@@ -46,9 +44,8 @@ class TextWidget extends StatelessWidget {
       style: myStyle?.copyWith(
         color: color ?? context.color.onSurface,
         height: lineHeight,
-        fontWeight: fontWeight ?? FontWeight.normal,
+        fontWeight: fontWeight ?? .normal,
         decoration: decoration,
-        shadows: shadows,
         backgroundColor: background,
         decorationColor: color ?? context.color.onSurface,
       ),

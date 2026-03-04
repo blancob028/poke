@@ -1,4 +1,5 @@
 import 'package:poke/src/data/repositories/main/home_repository.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class HomeViewModel extends GetxController {
@@ -6,6 +7,7 @@ class HomeViewModel extends GetxController {
   final HomeRepository _repo;
 
   ///-| CONTROLLERS |-///
+  late TextEditingController _searchCtrl;
 
   ///-| SERVICES |-///
 
@@ -16,6 +18,7 @@ class HomeViewModel extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _searchCtrl = TextEditingController();
   }
 
   @override
@@ -24,6 +27,7 @@ class HomeViewModel extends GetxController {
   }
 
   ///-| GETs & SETs |-///
+  TextEditingController get searchCtrl => _searchCtrl;
 
   ///-| METHODs |-///
 
