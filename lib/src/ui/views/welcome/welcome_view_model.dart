@@ -24,21 +24,8 @@ class WelcomeViewModel extends GetxController {
     super.onInit();
     _pageCtrl = PageController();
     _onboarding = [
-      {
-        'image': AppAssets.onboarding1,
-        'title': null,
-        'description': null,
-      },
-      {
-        'image': AppAssets.onboarding2,
-        'title': null,
-        'description': null,
-      },
-      {
-        'image': AppAssets.onboarding3,
-        'title': null,
-        'description': null,
-      },
+      {'image': AppAssets.onboarding1, 'title': null, 'description': null},
+      {'image': AppAssets.onboarding2, 'title': null, 'description': null},
     ];
   }
 

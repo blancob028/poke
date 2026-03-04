@@ -3,12 +3,10 @@
   "@@last_modified": "2026-03-02",
   "language": "Español",
   "appTitle": "Poke",
+  "lets_start": "Empecemos",
   "text_continue": "Continuar",
-  "text_finish": "Finalizar",
-  "onboarding_step1_title": "Descubre Pokémon",
-  "onboarding_step1_description": "Explora la Pokédex y encuentra tus criaturas favoritas.",
-  "onboarding_step2_title": "Guarda tus favoritos",
-  "onboarding_step2_description": "Añade Pokémon a tu lista y accede cuando quieras.",
-  "onboarding_step3_title": "Comienza tu aventura",
-  "onboarding_step3_description": "Estás listo para explorar. ¡Vamos!"
+  "onboarding_step1_title": "Todos los Pokémon en\nun solo lugar",
+  "onboarding_step1_description": "Accede a una amplia lista de Pokémon de todas las generaciones creadas por Nintendo",
+  "onboarding_step2_title": "Mantén tu Pokédex\nactualizada",
+  "onboarding_step2_description": "Regístrate y guarda tu perfil, Pokémon favoritos, configuraciones y mucho más en la aplicación"
 }

@@ -2,7 +2,6 @@ import 'package:poke/src/ui/views/welcome/welcome_view_model.dart';
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/widgets/text_button_widget.dart';
 import 'package:poke/src/ui/widgets/text_widget.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,28 +20,28 @@ class WelcomeView extends StatelessWidget {
                 controller: viewModel.pageController,
                 onPageChanged: viewModel.onPageChanged,
                 itemCount: viewModel.onboarding.length,
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   final item = viewModel.onboarding[index];
                   return _OnboardingPageItem(
-                    image: item['image'],
+                    image: item['image']?.toString() ?? '',
                     title: switch (index) {
                       0 => context.l10n.onboarding_step1_title,
                       1 => context.l10n.onboarding_step2_title,
-                      2 => context.l10n.onboarding_step3_title,
                       _ => '',
                     },
                     description: switch (index) {
                       0 => context.l10n.onboarding_step1_description,
                       1 => context.l10n.onboarding_step2_description,
-                      2 => context.l10n.onboarding_step3_description,
                       _ => '',
                     },
                   );
                 },
               ),
             ),
-            SizedBox(height: context.height * 0.04),
+            SizedBox(height: context.height * 0.01),
             _WelcomeFooter(viewModel: viewModel),
+            SizedBox(height: context.height * 0.01),
           ],
         ),
       ),
@@ -66,27 +65,26 @@ class _OnboardingPageItem extends StatelessWidget {
       child: Column(
         mainAxisAlignment: .center,
         children: [
-          Expanded(
-            flex: 3,
-            child: Center(
-              child: image.trim().isNotEmpty
-                  ? SvgPicture.asset(image, fit: .contain)
-                  : const SizedBox.shrink(),
-            ),
+          Container(
+            alignment: .center,
+            constraints: BoxConstraints(minHeight: context.height * 0.35),
+            child: image.trim().isNotEmpty
+                ? Image.asset(image, fit: .contain)
+                : Container(),
           ),
-          SizedBox(height: context.height * 0.04),
-          Text(
+          SizedBox(height: context.height * 0.03),
+          TextWidget(
             title,
-            style: context.font.headlineSmall?.copyWith(
-              color: context.color.onSurface,
-              fontWeight: FontWeight.w600,
-            ),
-            textAlign: TextAlign.center,
+            textAlign: .center,
+            fontWeight: .w500,
+            color: context.color.onSurface,
+            style: context.font.headlineSmall,
           ),
           SizedBox(height: context.height * 0.02),
           TextWidget(
             description,
             textAlign: .center,
+            style: context.font.bodyMedium,
             color: context.color.onSurface,
           ),
         ],
@@ -104,41 +102,41 @@ class _WelcomeFooter extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              viewModel.onboarding.length,
-              (index) => Obx(() {
-                final isSelected = viewModel.indexPage == index;
-                return Container(
-                  width: _dotSize,
-                  height: _dotSize,
-                  margin: const EdgeInsets.symmetric(horizontal: 4),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: isSelected
-                        ? context.color.primary
-                        : context.color.onSurface.withOpacity(0.3),
+      padding: .symmetric(horizontal: context.width * 0.06),
+      child: Obx(() {
+        final indexPage = viewModel.indexPage;
+        return Column(
+          children: [
+            Row(
+              mainAxisAlignment: .center,
+              children: [
+                ...List.generate(
+                  viewModel.onboarding.length,
+                  (index) => Container(
+                    width: indexPage == index ? _dotSize * 3 : _dotSize,
+                    height: indexPage == index ? _dotSize : _dotSize,
+                    margin: const .symmetric(horizontal: 4),
+                    decoration: BoxDecoration(
+                      borderRadius: .circular(24),
+                      color: indexPage == index
+                          ? context.color.primary
+                          : context.color.primary.withValues(alpha: 0.25),
+                    ),
                   ),
-                );
-              }),
+                ),
+              ],
             ),
-          ),
-          SizedBox(height: context.height * 0.02),
-          Obx(() {
-            return TextButtonWidget(
+            SizedBox(height: context.height * 0.02),
+            TextButtonWidget(
+              alignment: .center,
               text: viewModel.indexPage >= viewModel.onboarding.length - 1
-                  ? context.l10n.text_finish
+                  ? context.l10n.lets_start
                   : context.l10n.text_continue,
               onTap: viewModel.onTapNext,
-            );
-          }),
-        ],
-      ),
+            ),
+          ],
+        );
+      }),
     );
   }
 }

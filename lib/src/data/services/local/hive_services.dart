@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:developer' show log;
 
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 
 class HiveService extends GetxService {
@@ -28,15 +29,26 @@ class HiveService extends GetxService {
   bool get showWelcome => _box.get(_keyShowWelcome, defaultValue: true);
   set showWelcome(bool val) => _box.put(_keyShowWelcome, val);
 
-  /// Lista de todos los primeros 20 pokémons
-  List<Map<String, dynamic>> get allPokemons {
+  ///-| METHODs |-///
+
+  /// Lista de todos los primeros 20 pokémons (decode en isolate).
+  Future<List<Map<String, dynamic>>> getAllPokemons() async {
     final res = _box.get(_keyAllPokemons, defaultValue: null);
-    return res != null
-        ? List<Map<String, dynamic>>.from(json.decode(res))
-        : <Map<String, dynamic>>[];
+    return compute(_decodeJson, res);
   }
 
-  set allPokemons(List<Map<String, dynamic>> val) {
-    _box.put(_keyAllPokemons, json.encode(val));
+  /// Guarda la lista de pokémons (encode en isolate).
+  Future<void> setAllPokemons(List<Map<String, dynamic>> val) async {
+    final encoded = await compute(_encodeJson, val);
+    _box.put(_keyAllPokemons, encoded);
   }
+
+  /// Decodifica JSON en un isolate (para no bloquear el main thread).
+  List<Map<String, dynamic>> _decodeJson(dynamic value) {
+    if (value == null) return <Map<String, dynamic>>[];
+    return List<Map<String, dynamic>>.from(json.decode(value));
+  }
+
+  /// Codifica la lista a JSON en un isolate (para no bloquear el main thread).
+  String _encodeJson(List<Map<String, dynamic>> value) => json.encode(value);
 }

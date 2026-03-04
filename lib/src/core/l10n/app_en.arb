@@ -9,36 +9,28 @@
   "@appTitle": {
     "description": "Application title."
   },
+  "lets_start": "Let's get started",
+  "@lets_start": {
+    "description": "Button or heading to start the flow."
+  },
   "text_continue": "Continue",
   "@text_continue": {
     "description": "Button label to go to next onboarding step."
   },
-  "text_finish": "Finish",
-  "@text_finish": {
-    "description": "Button label to complete onboarding."
-  },
-  "onboarding_step1_title": "Discover Pokémon",
+  "onboarding_step1_title": "All Pokémon in\none place",
   "@onboarding_step1_title": {
     "description": "Title for onboarding step 1."
   },
-  "onboarding_step1_description": "Explore the Pokédex and find your favorite creatures.",
+  "onboarding_step1_description": "Access a wide list of Pokémon from every generation created by Nintendo.",
   "@onboarding_step1_description": {
     "description": "Description for onboarding step 1."
   },
-  "onboarding_step2_title": "Save your favorites",
+  "onboarding_step2_title": "Keep your Pokédex\nup to date",
   "@onboarding_step2_title": {
     "description": "Title for onboarding step 2."
   },
-  "onboarding_step2_description": "Add Pokémon to your list and access them anytime.",
+  "onboarding_step2_description": "Sign up and save your profile, favorite Pokémon, settings and more in the app.",
   "@onboarding_step2_description": {
     "description": "Description for onboarding step 2."
-  },
-  "onboarding_step3_title": "Start your journey",
-  "@onboarding_step3_title": {
-    "description": "Title for onboarding step 3."
-  },
-  "onboarding_step3_description": "You're ready to explore. Let's go!",
-  "@onboarding_step3_description": {
-    "description": "Description for onboarding step 3."
   }
 }

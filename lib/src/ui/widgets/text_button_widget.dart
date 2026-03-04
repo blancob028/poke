@@ -41,9 +41,9 @@ class TextButtonWidget extends StatelessWidget {
         height: height,
         padding: .symmetric(horizontal: context.width * .04),
         alignment: alignment,
-        constraints: constraints ?? BoxConstraints(minHeight: 50),
+        constraints: constraints ?? BoxConstraints(minHeight: 58),
         decoration: BoxDecoration(
-          borderRadius: radius ?? .circular(16),
+          borderRadius: radius ?? .circular(100),
           color: onTap != null
               ? background ?? context.color.primary
               : context.color.primary.withValues(alpha: 0.1),

@@ -18,13 +18,13 @@ class SplashRepository {
     try {
       final res = await _api.getAllPokemons();
 
-      final rawItems = res['results'];
-      final items = rawItems is List
-          ? rawItems.whereType<Map<String, dynamic>>().toList()
+      final rawResults = res['results'];
+      final results = rawResults is List
+          ? rawResults.whereType<Map<String, dynamic>>().toList()
           : <Map<String, dynamic>>[];
 
-      if (items.isEmpty) return <Map<String, dynamic>>[];
-      final allNames = items
+      if (results.isEmpty) return <Map<String, dynamic>>[];
+      final allNames = results
           .map<String?>((e) => e['name']?.toString())
           .whereType<String>()
           .toList();
@@ -33,9 +33,9 @@ class SplashRepository {
         allNames.map((name) => _api.getPokemonDetail(name)).toList(),
       );
 
-      final onlyDetails = details.whereType<Map<String, dynamic>>().toList();
-      if (onlyDetails.isNotEmpty) _hive.allPokemons = onlyDetails;
-      return onlyDetails;
+      final items = details.whereType<Map<String, dynamic>>().toList();
+      if (items.isNotEmpty) await _hive.setAllPokemons(items);
+      return items;
     } catch (_) {
       return <Map<String, dynamic>>[];
     }
