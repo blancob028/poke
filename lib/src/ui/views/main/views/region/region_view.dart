@@ -1,6 +1,7 @@
 import 'package:poke/src/ui/views/main/views/region/region_view_model.dart';
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/core/constants/app_assets.dart';
+import 'package:poke/src/ui/widgets/appbar_widget.dart';
 import 'package:poke/src/ui/widgets/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/utils.dart';
@@ -12,6 +13,7 @@ class RegionView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppbarWidget(title: context.l10n.regions),
       body: SafeArea(
         child: Container(
           alignment: .center,
@@ -32,7 +34,7 @@ class RegionView extends StatelessWidget {
                   textAlign: .center,
                   fontWeight: .w500,
                   color: context.color.onSurface,
-                  style: context.font.headlineSmall,
+                  style: context.font.titleLarge,
                 ),
                 SizedBox(height: context.height * 0.02),
                 TextWidget(
@@ -41,6 +43,7 @@ class RegionView extends StatelessWidget {
                   style: context.font.bodyMedium,
                   color: context.color.onSurface,
                 ),
+                SizedBox(height: context.height * 0.03),
               ],
             ),
           ),
@@ -49,3 +52,4 @@ class RegionView extends StatelessWidget {
     );
   }
 }
+
