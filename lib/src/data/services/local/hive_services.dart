@@ -26,6 +26,8 @@ class HiveService extends GetxService {
     return this;
   }
 
+  ///-| GETs & SETs |-///
+
   bool get showWelcome => _box.get(_keyShowWelcome, defaultValue: true);
   set showWelcome(bool val) => _box.put(_keyShowWelcome, val);
 

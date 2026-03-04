@@ -1,12 +1,24 @@
-import 'package:poke/src/ui/views/others/detail/detail_view_model.dart';
-import 'package:poke/src/ui/views/others/detail/detail_binding.dart';
-import 'package:poke/src/ui/views/others/detail/detail_view.dart';
 import 'package:poke/src/ui/views/others/welcome/welcome_view_model.dart';
 import 'package:poke/src/ui/views/others/welcome/welcome_binding.dart';
 import 'package:poke/src/ui/views/others/welcome/welcome_view.dart';
 import 'package:poke/src/ui/views/others/splash/splash_view_model.dart';
 import 'package:poke/src/ui/views/others/splash/splash_binding.dart';
 import 'package:poke/src/ui/views/others/splash/splash_view.dart';
+import 'package:poke/src/ui/views/others/detail/detail_view_model.dart';
+import 'package:poke/src/ui/views/others/detail/detail_binding.dart';
+import 'package:poke/src/ui/views/others/detail/detail_view.dart';
+import 'package:poke/src/ui/views/main/views/home/home_view_model.dart';
+import 'package:poke/src/ui/views/main/views/home/home_binding.dart';
+import 'package:poke/src/ui/views/main/views/home/home_view.dart';
+import 'package:poke/src/ui/views/main/views/region/region_view_model.dart';
+import 'package:poke/src/ui/views/main/views/region/region_binding.dart';
+import 'package:poke/src/ui/views/main/views/region/region_view.dart';
+import 'package:poke/src/ui/views/main/views/favorites/favorites_view_model.dart';
+import 'package:poke/src/ui/views/main/views/favorites/favorites_binding.dart';
+import 'package:poke/src/ui/views/main/views/favorites/favorites_view.dart';
+import 'package:poke/src/ui/views/main/views/profile/profile_view_model.dart';
+import 'package:poke/src/ui/views/main/views/profile/profile_binding.dart';
+import 'package:poke/src/ui/views/main/views/profile/profile_view.dart';
 import 'package:poke/src/ui/views/main/main_view_model.dart';
 import 'package:poke/src/ui/views/main/main_binding.dart';
 import 'package:poke/src/ui/views/main/main_view.dart';
@@ -34,9 +46,8 @@ abstract class AppPage {
     ),
     GetPage(
       name: AppRoute.pokemonDetail,
-      binding: PokemonDetailBinding(),
-      page: () =>
-          PokemonDetailView(viewModel: Get.find<PokemonDetailViewModel>()),
+      binding: DetailBinding(),
+      page: () => DetailView(viewModel: Get.find<DetailViewModel>()),
     ),
   ];
 

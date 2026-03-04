@@ -1,4 +1,4 @@
-import 'package:poke/src/data/repositories/main_repository.dart';
+import 'package:poke/src/data/repositories/main/main_repository.dart';
 import 'package:poke/src/core/constants/app_global.dart';
 import 'package:poke/src/core/routing/app_route.dart';
 import 'package:get/get.dart';

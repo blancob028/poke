@@ -1,7 +1,6 @@
 import 'package:poke/src/data/services/api/api_splash_service.dart';
 import 'package:poke/src/data/services/local/hive_services.dart';
 
-/// Repositorio de la pantalla Splash. Orquesta datos y lógica de inicio.
 class SplashRepository {
   SplashRepository({required ApiSplashService api, required HiveService hive})
     : _api = api,
@@ -9,7 +8,7 @@ class SplashRepository {
   final HiveService _hive;
   final ApiSplashService _api;
 
-  ///| GETs & SETs |-///
+  ///-| GETs & SETs |-///
   bool get showWelcome => _hive.showWelcome;
   set showWelcome(bool val) => _hive.showWelcome = val;
 

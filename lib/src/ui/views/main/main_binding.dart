@@ -1,5 +1,5 @@
-import 'package:poke/src/data/services/api/api_main_service.dart';
-import 'package:poke/src/data/repositories/main_repository.dart';
+import 'package:poke/src/data/services/api/main/api_main_service.dart';
+import 'package:poke/src/data/repositories/main/main_repository.dart';
 import 'package:poke/src/data/services/api/api_service.dart';
 import 'package:poke/src/ui/views/main/main_view_model.dart';
 import 'package:get/get.dart';

@@ -4,7 +4,7 @@ class DetailRepository {
   DetailRepository(ApiDetailService api) : _api = api;
   final ApiDetailService _api;
 
-  ///| METHODS |-///
+  ///-| METHODs |-///
   Future<Map<String, dynamic>> getPokemon(String name) async {
     try {
       final res = await _api.getPokemon(name);
