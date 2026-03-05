@@ -4,11 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:get/utils.dart';
 
 class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
-  const AppbarWidget({super.key, this.title, this.onTapBack});
-
+  const AppbarWidget({
+    super.key,
+    this.title,
+    this.actions = const [],
+    this.onTapBack,
+  });
   final String? title;
+  final List<Widget> actions;
   final VoidCallback? onTapBack;
-
+  
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight * 1.2);
 
@@ -34,6 +39,7 @@ class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
                   style: context.font.headlineLarge,
                 ),
               ),
+              ...actions,
             ],
           ),
         ),

@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:poke/src/ui/views/main/views/home/home_view_model.dart';
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/widgets/icon_button_widget.dart';
@@ -7,6 +9,8 @@ import 'package:poke/src/ui/widgets/appbar_widget.dart';
 import 'package:poke/src/ui/widgets/form_widget.dart';
 import 'package:poke/src/ui/widgets/icon_widget.dart';
 import 'package:poke/src/ui/widgets/text_widget.dart';
+import 'package:poke/src/core/utils/app_util.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -67,7 +71,11 @@ class HomeView extends StatelessWidget {
                                 return SizedBox(height: context.height * 0.02);
                               },
                               itemBuilder: (context, index) {
-                                return _PokemonListItem(pokemon: items[index]);
+                                return _PokemonCard(
+                                  pokemon: items[index],
+                                  onTap: (value) {},
+                                  onFavorite: (value) {},
+                                );
                               },
                             ),
                           ),
@@ -183,123 +191,256 @@ class _BuildEmpty extends StatelessWidget {
   }
 }
 
-class _PokemonListItem extends StatelessWidget {
-  const _PokemonListItem({required this.pokemon});
+class _PokemonCard extends StatelessWidget {
+  const _PokemonCard({required this.pokemon, this.onTap, this.onFavorite});
   final Map<String, dynamic> pokemon;
+  final ValueChanged<Map<String, dynamic>>? onTap, onFavorite;
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final order = pokemon["order"];
-    final orderStr = order != null
-        ? "Nº${(order as num).toInt().toString().padLeft(3, '0')}"
-        : "Nº---";
+    final order = pokemon["order"]?.toString().padLeft(3, '0') ?? "";
     final name = pokemon["name"]?.toString() ?? "";
-    final typesRaw = pokemon["types"];
-    final types = typesRaw is List
-        ? (typesRaw)
-              .map(
-                (e) => (e is Map && e["type"] is Map)
-                    ? (e["type"] as Map)["name"]?.toString() ?? ""
-                    : "",
-              )
-              .where((s) => s.isNotEmpty)
-              .toList()
-        : <String>[];
-    final sprites = pokemon["sprites"];
-    final imageUrl = sprites is Map
-        ? sprites["front_default"]?.toString()
-        : null;
+    final isFavorite = AppUtil.toBool(pokemon["is_favorite"]) ?? false;
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.2),
+    final rawTypes = pokemon["types"];
+    final types = rawTypes is List
+        ? rawTypes.whereType<Map<String, dynamic>>().toList()
+        : <Map<String, dynamic>>[];
+
+    final rawFirstType = types.firstWhereOrNull((e) {
+      return int.tryParse("${e["slot"] ?? ''}") == 1;
+    });
+    final firstType = AppUtil.pokeType(context, rawFirstType?["type"]?["name"]);
+
+    final rawSprites = pokemon["sprites"];
+    final image = rawSprites is Map
+        ? rawSprites["front_default"]?.toString() ?? ""
+        : "";
+
+    final rawColor = firstType["color"];
+    final color = rawColor is Color ? rawColor : null;
+
+    final rawIcon = firstType["icon"];
+    final icon = rawIcon is IconData ? rawIcon : null;
+
+    final rawBackground = firstType["background"];
+    final background = rawBackground is Color ? rawBackground : null;
+
+    return GestureDetector(
+      onTap: () {
+        HapticFeedback.lightImpact();
+        return onTap?.call(pokemon);
+      },
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: .circular(16),
+          color: background?.withValues(alpha: 0.5) ?? context.color.surface,
+          border: .all(
+            color:
+                background?.withValues(alpha: 0.25) ??
+                context.color.onSurface.withValues(alpha: 0.1),
+          ),
         ),
-      ),
-      child: Row(
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: imageUrl != null && imageUrl.isNotEmpty
-                ? Image.network(
-                    imageUrl,
-                    width: 56,
-                    height: 56,
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, __, ___) => _placeholderImage(theme),
-                  )
-                : _placeholderImage(theme),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  orderStr,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurface.withValues(alpha: 0.7),
-                  ),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 5,
+              child: Padding(
+                padding: .only(
+                  left: context.width * 0.03,
+                  top: context.height * 0.005,
+                  bottom: context.height * 0.005,
                 ),
-                const SizedBox(height: 2),
-                Text(
-                  name.isNotEmpty
-                      ? name.length > 1
-                            ? name[0].toUpperCase() + name.substring(1)
-                            : name.toUpperCase()
-                      : "",
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.w600,
-                  ),
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    /// Order
+                    TextWidget(
+                      "Nº$order",
+                      maxLines: 1,
+                      fontWeight: .w500,
+                      overflow: .ellipsis,
+                      style: context.font.bodySmall,
+                      color: context.color.onSurface.withValues(alpha: 0.7),
+                    ),
+
+                    /// Name
+                    SizedBox(height: context.height * 0.005),
+                    TextWidget(
+                      name.capitalizeFirst ?? "",
+                      maxLines: 1,
+                      fontWeight: .w600,
+                      textAlign: .start,
+                      overflow: .ellipsis,
+                      color: context.color.onSurface,
+                      style: context.font.titleMedium,
+                    ),
+
+                    /// Types
+                    if (types.isNotEmpty) ...[
+                      SizedBox(height: context.height * 0.01),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            ...types.map(
+                              (item) => _BaseType(
+                                data: AppUtil.pokeType(
+                                  context,
+                                  item["type"]?["name"],
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ],
                 ),
-                if (types.isNotEmpty) ...[
-                  const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 4,
-                    children: types
-                        .map(
-                          (t) => Container(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 2,
-                            ),
-                            decoration: BoxDecoration(
-                              color: theme.colorScheme.primaryContainer,
-                              borderRadius: BorderRadius.circular(20),
-                            ),
-                            child: Text(
-                              t.length > 1
-                                  ? t[0].toUpperCase() + t.substring(1)
-                                  : t.toUpperCase(),
-                              style: theme.textTheme.labelSmall,
-                            ),
-                          ),
-                        )
-                        .toList(),
-                  ),
-                ],
-              ],
+              ),
             ),
-          ),
-        ],
+            Expanded(
+              flex: 3,
+              child: Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  borderRadius: .circular(16),
+                  color:
+                      background ??
+                      context.color.onSurface.withValues(alpha: 0.1),
+                ),
+                child: Stack(
+                  alignment: .center,
+                  children: [
+                    Positioned.fill(
+                      child: IconWidget(
+                        icon ?? AppIcon.diamon_2,
+                        size: 95,
+                        gradient: LinearGradient(
+                          begin: .topLeft,
+                          end: .bottomRight,
+                          colors: [
+                            (color ?? context.color.surface).withValues(
+                              alpha: 1.0,
+                            ),
+                            (color ?? context.color.surface).withValues(
+                              alpha: 0.0,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: Center(
+                        child: Image.network(
+                          image,
+                          width: 85,
+                          height: 85,
+                          fit: .contain,
+                          errorBuilder: (_, __, ___) => Container(),
+                        ),
+                      ),
+                    ),
+
+                    Positioned(
+                      top: context.height * 0.005,
+                      right: context.width * 0.01,
+                      child: ClipRRect(
+                        borderRadius: .circular(100),
+                        child: BackdropFilter(
+                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                          child: IconButtonWidget(
+                            icon: AppIcon.heart_2,
+                            size: 20,
+                            width: 30,
+                            height: 30,
+                            color: isFavorite
+                                ? Colors.red
+                                : context.color.surface.withValues(alpha: 0.3),
+                            background: isFavorite
+                                ? Colors.red.withValues(alpha: 0.25)
+                                : context.color.onSurface.withValues(
+                                    alpha: 0.1,
+                                  ),
+                            border: .all(
+                              color: isFavorite
+                                  ? Colors.red.withValues(alpha: 0.25)
+                                  : context.color.onSurface.withValues(
+                                      alpha: 0.1,
+                                    ),
+                            ),
+                            onTap: () => onFavorite?.call(pokemon),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
+}
 
-  Widget _placeholderImage(ThemeData theme) {
+class _BaseType extends StatelessWidget {
+  const _BaseType({required this.data});
+  final Map<String, dynamic> data;
+
+  @override
+  Widget build(BuildContext context) {
+    final name = data["name"]?.toString() ?? "";
+
+    final rawColor = data["color"];
+    final color = rawColor is Color ? rawColor : null;
+
+    final rawIcon = data["icon"];
+    final icon = rawIcon is IconData ? rawIcon : null;
+
+    final rawBackground = data["background"];
+    final background = rawBackground is Color ? rawBackground : null;
+
     return Container(
-      width: 56,
-      height: 56,
-      color: theme.colorScheme.surfaceContainerHighest,
-      child: Icon(
-        Icons.image_not_supported_outlined,
-        color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
+      constraints: BoxConstraints(minHeight: 25),
+      margin: .only(right: context.width * 0.02),
+      padding: .only(
+        left: context.width * 0.01,
+        right: context.width * 0.03,
+        top: context.height * 0.005,
+        bottom: context.height * 0.005,
+      ),
+      decoration: BoxDecoration(
+        borderRadius: .circular(100),
+        color: background ?? context.color.onSurface.withValues(alpha: 0.1),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 22,
+            height: 22,
+            alignment: .center,
+            decoration: BoxDecoration(
+              shape: .circle,
+              color: color ?? context.color.onSurface.withValues(alpha: 0.5),
+            ),
+            child: IconWidget(
+              icon ?? AppIcon.diamon_2,
+              size: 15,
+              color:
+                  background ?? context.color.onSurface.withValues(alpha: 0.1),
+            ),
+          ),
+          SizedBox(width: context.width * 0.01),
+          TextWidget(
+            name,
+            fontWeight: .w500,
+            style: context.font.bodySmall,
+            color: color ?? context.color.onSurface.withValues(alpha: 0.5),
+          ),
+        ],
       ),
     );
   }
