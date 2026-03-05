@@ -14,105 +14,184 @@ import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class HomeView extends StatelessWidget {
+/// Umbral en píxeles de scroll hacia abajo para mostrar el FAB "ir arriba".
+const double _kFabScrollThreshold = 300.0;
+
+/// Umbral en píxeles antes del final para disparar carga de más pokémons.
+const double _kLoadMoreThreshold = 200.0;
+
+class HomeView extends StatefulWidget {
   const HomeView({super.key, required this.viewModel});
   final HomeViewModel viewModel;
 
   @override
+  State<HomeView> createState() => _HomeViewState();
+}
+
+class _HomeViewState extends State<HomeView> {
+  late ScrollController _scrollCtrl;
+  late ValueNotifier<bool> _showFab;
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollCtrl = ScrollController();
+    _showFab = ValueNotifier<bool>(false);
+    _scrollCtrl.addListener(_onScroll);
+  }
+
+  @override
+  void dispose() {
+    _scrollCtrl.removeListener(_onScroll);
+    _scrollCtrl.dispose();
+    _showFab.dispose();
+    super.dispose();
+  }
+
+  void _onScroll() {
+    try {
+      if (!_scrollCtrl.hasClients) return;
+      final position = _scrollCtrl.position;
+
+      final showFab = position.pixels >= _kFabScrollThreshold;
+      if (_showFab.value != showFab) _showFab.value = showFab;
+
+      if (position.pixels >= position.maxScrollExtent - _kLoadMoreThreshold) {
+        widget.viewModel.loadMore();
+      }
+    } catch (_) {}
+  }
+
+  void _scrollToTop() {
+    try {
+      if (!_scrollCtrl.hasClients) return;
+      _scrollCtrl.animateTo(
+        0,
+        duration: const Duration(milliseconds: 400),
+        curve: Curves.easeOutCubic,
+      );
+    } catch (_) {}
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return GestureDetector(
-      onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
-      child: Scaffold(
-        appBar: AppbarWidget(title: context.l10n.pokedex),
-        body: SafeArea(
-          child: SizedBox(
-            width: context.width,
-            height: context.height,
-            child: NotificationListener<ScrollUpdateNotification>(
-              onNotification: (notification) {
-                final metrics = notification.metrics;
-                if (metrics.pixels >= metrics.maxScrollExtent - 200) {
-                  viewModel.loadMore();
-                }
-                return true;
-              },
-              child: GetBuilder<HomeViewModel>(
-                id: "_pokemons_",
-                builder: (viewModel) {
-                  final items = viewModel.pokemons;
-                  return CustomScrollView(
-                    physics: const ClampingScrollPhysics(),
-                    slivers: [
-                      /// Search
-                      SizedBox(height: context.height * 0.01).sliverBox,
-                      SliverPersistentHeader(
-                        pinned: true,
-                        delegate: _BuildSearch(viewModel: viewModel),
-                      ),
-              
-                      /// Loading
-                      SizedBox(height: context.height * 0.03).sliverBox,
-                      if (viewModel.isLoading) ...[
-                        Container(
-                          alignment: .center,
-                          height: context.height * 0.5,
-                          child: CircularProgressIndicator(
-                            color: context.color.primary,
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            child: Scaffold(
+              appBar: AppbarWidget(title: context.l10n.pokedex),
+              body: SafeArea(
+                child: SizedBox(
+                  width: context.width,
+                  height: context.height,
+                  child: GetBuilder<HomeViewModel>(
+                    id: "_pokemons_",
+                    builder: (viewModel) {
+                      final items = viewModel.pokemons;
+                      return CustomScrollView(
+                        controller: _scrollCtrl,
+                        physics: const ClampingScrollPhysics(),
+                        slivers: [
+                          /// Search
+                          SizedBox(height: context.height * 0.01).sliverBox,
+                          SliverPersistentHeader(
+                            pinned: true,
+                            delegate: _BuildSearch(viewModel: viewModel),
                           ),
-                        ).sliverBox,
-                      ] else if (items.isEmpty) ...[
-                        _BuildEmpty(
-                          isSearch: viewModel.searchCtrl.text.trim().isNotEmpty,
-                        ).sliverBox,
-                      ] else ...[
-                        /// List
-                        SliverPadding(
-                          padding: .symmetric(horizontal: context.width * 0.06),
-                          sliver: SliverList.separated(
-                            itemCount: items.length,
-                            separatorBuilder: (context, index) {
-                              return SizedBox(height: context.height * 0.02);
-                            },
-                            itemBuilder: (context, index) {
-                              return _PokemonCard(
-                                pokemon: items[index],
-                                onTap: (value) {},
-                                onFavorite: (value) {},
-                              );
-                            },
-                          ),
-                        ),
-              
-                        /// Loading More
-                        SizedBox(height: context.height * 0.1).sliverBox,
-                        Obx(() {
-                          final isRefreshing = viewModel.isLoadRefreshing;
-                          return Visibility.maintain(
-                            visible: isRefreshing,
-                            child: Padding(
-                              padding: .symmetric(vertical: context.height * 0.01),
-                              child: Container(
-                                width: 50,
-                                height: 50,
-                                alignment: .center,
-                                child: CircularProgressIndicator(
-                                  color: context.color.primary,
-                                  strokeWidth: 2,
-                                ),
+
+                          /// Loading
+                          SizedBox(height: context.height * 0.03).sliverBox,
+                          if (viewModel.isLoading) ...[
+                            Container(
+                              alignment: .center,
+                              height: context.height * 0.5,
+                              child: CircularProgressIndicator(
+                                color: context.color.primary,
+                              ),
+                            ).sliverBox,
+                          ] else if (items.isEmpty) ...[
+                            _BuildEmpty(
+                              isSearch: viewModel.searchCtrl.text
+                                  .trim()
+                                  .isNotEmpty,
+                            ).sliverBox,
+                          ] else ...[
+                            /// List
+                            SliverPadding(
+                              padding: .symmetric(
+                                horizontal: context.width * 0.06,
+                              ),
+                              sliver: SliverList.separated(
+                                itemCount: items.length,
+                                separatorBuilder: (context, index) {
+                                  return SizedBox(
+                                    height: context.height * 0.02,
+                                  );
+                                },
+                                itemBuilder: (context, index) {
+                                  return _PokemonCard(
+                                    pokemon: items[index],
+                                    onTap: (value) {},
+                                    onFavorite: (value) {},
+                                  );
+                                },
                               ),
                             ),
-                          );
-                        }).sliverBox,
-                        SizedBox(height: context.height * 0.01).sliverBox,
-                      ],
-                    ],
-                  );
-                },
+
+                            /// Loading More
+                            SizedBox(height: context.height * 0.1).sliverBox,
+                            Obx(() {
+                              final isRefreshing = viewModel.isLoadRefreshing;
+                              return Visibility.maintain(
+                                visible: isRefreshing,
+                                child: Padding(
+                                  padding: .symmetric(
+                                    vertical: context.height * 0.01,
+                                  ),
+                                  child: Container(
+                                    width: 50,
+                                    height: 50,
+                                    alignment: .center,
+                                    child: CircularProgressIndicator(
+                                      color: context.color.primary,
+                                      strokeWidth: 2,
+                                    ),
+                                  ),
+                                ),
+                              );
+                            }).sliverBox,
+                            SizedBox(height: context.height * 0.01).sliverBox,
+                          ],
+                        ],
+                      );
+                    },
+                  ),
+                ),
               ),
             ),
           ),
         ),
-      ),
+
+        /// Floating action button
+        Positioned(
+          right: context.width * .06,
+          bottom: context.height * .025,
+          child: ValueListenableBuilder<bool>(
+            valueListenable: _showFab,
+            builder: (context, showFab, child) {
+              return showFab ? child ?? const SizedBox() : const SizedBox();
+            },
+            child: IconButtonWidget(
+              icon: AppIcon.arrow_up_1,
+              color: context.color.onPrimary,
+              background: context.color.primary,
+              onTap: _scrollToTop,
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
