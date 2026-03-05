@@ -13,6 +13,14 @@ class HomeRepository {
     return await _hive.getAllPokemons();
   }
 
+  Future<List<Map<String, dynamic>>> getLocalFavorites() async {
+    return await _hive.getFavorites();
+  }
+
+  Future<void> setLocalFavorites(List<Map<String, dynamic>> val) async {
+    return await _hive.setFavorites(val);
+  }
+
   Future<List<Map<String, dynamic>>> getPokemons({int offset = 0}) async {
     try {
       final res = await _api.getPokemons(offset: offset);

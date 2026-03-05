@@ -19,6 +19,7 @@ class HiveService extends GetxService {
   /// Keys for the box
   static const String _keyAllPokemons = 'all_pokemon';
   static const String _keyShowWelcome = 'show_welcome';
+  static const String _keyFavorites = 'favorites';
 
   Future<HiveService> init() async {
     try {
@@ -61,6 +62,29 @@ class HiveService extends GetxService {
         val,
       );
       _box.put(_keyAllPokemons, encoded);
+    } catch (_) {}
+  }
+
+  /// Lista de pokémons favoritos (decode en isolate).
+  Future<List<Map<String, dynamic>>> getFavorites() async {
+    try {
+      final res = _box.get(_keyFavorites, defaultValue: null);
+      return res != null
+          ? await compute<dynamic, List<Map<String, dynamic>>>(_decodeJson, res)
+          : <Map<String, dynamic>>[];
+    } catch (_) {
+      return <Map<String, dynamic>>[];
+    }
+  }
+
+  /// Guarda la lista de favoritos (encode en isolate).
+  Future<void> setFavorites(List<Map<String, dynamic>> val) async {
+    try {
+      final encoded = await compute<List<Map<String, dynamic>>, String>(
+        _encodeJson,
+        val,
+      );
+      _box.put(_keyFavorites, encoded);
     } catch (_) {}
   }
 }

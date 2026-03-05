@@ -13,6 +13,7 @@ class HomeViewModel extends GetxController {
 
   ///-| VARIABLES |-///
   List<Map<String, dynamic>> _allPokemons = [], _pokemons = [];
+  List<Map<String, dynamic>> _favorites = [];
   bool _isLoading = false;
   int _offset = 0;
 
@@ -34,7 +35,7 @@ class HomeViewModel extends GetxController {
   @override
   void onReady() {
     super.onReady();
-    _loadPokemons();
+    _loadData();
   }
 
   ///-| GETs & SETs |-///
@@ -66,16 +67,66 @@ class HomeViewModel extends GetxController {
     }
   }
 
+  void onTapDetail(Map<String, dynamic> pokemon) {}
+
+  bool isFavorite(Map<String, dynamic> pokemon) {
+    try {
+      final name = pokemon["name"]?.toString() ?? "";
+      if (name.trim().isEmpty) return false;
+      
+      return _favorites.any((x) {
+        return (x["name"]?.toString() ?? "").trim().toLowerCase() ==
+            name.trim().toLowerCase();
+      });
+    } catch (_) {
+      return false;
+    }
+  }
+
+  Future<void> onTapFavorite(Map<String, dynamic> pokemon) async {
+    try {
+      final name = pokemon["name"]?.toString() ?? "";
+      if (name.trim().isEmpty) return;
+
+      final index = _favorites.indexWhere((x) {
+        return (x["name"]?.toString() ?? "").trim().toLowerCase() ==
+            name.trim().toLowerCase();
+      });
+      if (index >= 0) {
+        _favorites.removeAt(index);
+      } else {
+        _favorites.add(Map<String, dynamic>.from(pokemon));
+      }
+
+      /// Guardar localmente
+      _repo.setLocalFavorites(_favorites);
+    } catch (_) {
+    } finally {
+      update(["_pokemons_"]);
+    }
+  }
+
   ///-| APIs |-///
-  Future<void> _loadPokemons() async {
+  Future<void> _loadData() async {
     try {
       if (_isLoading) return;
       _isLoading = true;
       _offset = 0;
       _allPokemons = [];
       _pokemons = [];
+      _favorites = [];
       update(["_pokemons_"]);
 
+      await Future.wait([_loadPokemons(), _loadFavorites()]);
+    } catch (_) {
+    } finally {
+      _isLoading = false;
+      update(["_pokemons_"]);
+    }
+  }
+
+  Future<void> _loadPokemons() async {
+    try {
       final cached = await _repo.getLocalPokemons();
       if (cached.isNotEmpty) {
         _allPokemons = cached.map((e) => Map<String, dynamic>.from(e)).toList();
@@ -89,11 +140,14 @@ class HomeViewModel extends GetxController {
           _pokemons = items.map((e) => Map<String, dynamic>.from(e)).toList();
         }
       }
-    } catch (_) {
-    } finally {
-      _isLoading = false;
-      update(["_pokemons_"]);
-    }
+    } catch (_) {}
+  }
+
+  Future<void> _loadFavorites() async {
+    try {
+      final items = await _repo.getLocalFavorites();
+      _favorites = items.map((e) => Map<String, dynamic>.from(e)).toList();
+    } catch (_) {}
   }
 
   Future<void> loadMore() async {

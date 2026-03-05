@@ -132,9 +132,10 @@ class _HomeViewState extends State<HomeView> {
                                 },
                                 itemBuilder: (context, index) {
                                   return _PokemonCard(
+                                    isFavorite: viewModel.isFavorite(items[index]),
                                     pokemon: items[index],
-                                    onTap: (value) {},
-                                    onFavorite: (value) {},
+                                    onTap: viewModel.onTapDetail,
+                                    onFavorite: viewModel.onTapFavorite,
                                   );
                                 },
                               ),
@@ -292,7 +293,8 @@ class _BuildEmpty extends StatelessWidget {
 }
 
 class _PokemonCard extends StatelessWidget {
-  const _PokemonCard({required this.pokemon, this.onTap, this.onFavorite});
+  const _PokemonCard({required this.isFavorite, required this.pokemon, this.onTap, this.onFavorite});
+  final bool isFavorite;
   final Map<String, dynamic> pokemon;
   final ValueChanged<Map<String, dynamic>>? onTap, onFavorite;
 
@@ -300,7 +302,6 @@ class _PokemonCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final order = pokemon["order"]?.toString().padLeft(3, '0') ?? "";
     final name = pokemon["name"]?.toString() ?? "";
-    final isFavorite = AppUtil.toBool(pokemon["is_favorite"]) ?? false;
 
     final rawTypes = pokemon["types"];
     final types = rawTypes is List
