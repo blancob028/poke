@@ -17,6 +17,7 @@ class TextButtonWidget extends StatelessWidget {
     this.alignment,
     this.style,
     this.constraints,
+    this.padding,
     this.onTap,
   });
 
@@ -27,6 +28,7 @@ class TextButtonWidget extends StatelessWidget {
   final AlignmentGeometry? alignment;
   final TextStyle? style;
   final BoxConstraints? constraints;
+  final EdgeInsetsGeometry? padding;
   final VoidCallback? onTap;
 
   @override
@@ -39,7 +41,7 @@ class TextButtonWidget extends StatelessWidget {
       child: Container(
         width: width,
         height: height,
-        padding: .symmetric(horizontal: context.width * .04),
+        padding: padding ?? .symmetric(horizontal: context.width * .04),
         alignment: alignment,
         constraints: constraints ?? BoxConstraints(minHeight: 58),
         decoration: BoxDecoration(

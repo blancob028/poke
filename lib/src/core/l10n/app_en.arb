@@ -156,5 +156,34 @@
   "type_shadow": "Shadow",
   "@type_shadow": {
     "description": "Pokémon type: Shadow."
+  },
+  "filter_by_preferences": "Filter by your preferences",
+  "@filter_by_preferences": {
+    "description": "Filter sheet header title."
+  },
+  "filter_section_type": "Type",
+  "@filter_section_type": {
+    "description": "Filter section label for Pokémon type."
+  },
+  "apply": "Apply",
+  "@apply": {
+    "description": "Button to apply filters."
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Button to cancel or close without applying."
+  },
+  "results_count": "Found {count} results",
+  "@results_count": {
+    "description": "Message showing number of search or filter results.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clear_filters": "Clear filters",
+  "@clear_filters": {
+    "description": "Button or action to remove applied filters."
   }
 }

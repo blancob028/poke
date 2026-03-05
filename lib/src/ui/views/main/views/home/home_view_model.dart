@@ -1,4 +1,6 @@
 import 'package:poke/src/data/repositories/main/home_repository.dart';
+import 'package:poke/src/ui/widgets/filter_sheet_widget.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -14,6 +16,7 @@ class HomeViewModel extends GetxController {
   ///-| VARIABLES |-///
   List<Map<String, dynamic>> _allPokemons = [], _pokemons = [];
   List<Map<String, dynamic>> _favorites = [];
+  List<String> _filterTypes = [];
   bool _isLoading = false;
   int _offset = 0;
 
@@ -44,6 +47,7 @@ class HomeViewModel extends GetxController {
 
   TextEditingController get searchCtrl => _searchCtrl;
   List<Map<String, dynamic>> get pokemons => _pokemons;
+  List<String> get filterTypes => _filterTypes;
 
   ///-| METHODs |-///
   void search() {
@@ -67,13 +71,35 @@ class HomeViewModel extends GetxController {
     }
   }
 
+  void onTapFilter() async {
+    return Get.bottomSheet(
+      FilterSheetWidget(
+        selectedTypes: _filterTypes,
+        onTypes: (types) {
+          Get.back(); // Cerrar el sheet
+          if (types.isEmpty) return;
+          return SchedulerBinding.instance.addPostFrameCallback((_) {
+            _filterTypes = types;
+            update(["_pokemons_"]);
+          });
+        },
+      ),
+      isScrollControlled: true,
+    );
+  }
+
+  void onTapClearFilters() {
+    _filterTypes = [];
+    update(["_pokemons_"]);
+  }
+
   void onTapDetail(Map<String, dynamic> pokemon) {}
 
   bool isFavorite(Map<String, dynamic> pokemon) {
     try {
       final name = pokemon["name"]?.toString() ?? "";
       if (name.trim().isEmpty) return false;
-      
+
       return _favorites.any((x) {
         return (x["name"]?.toString() ?? "").trim().toLowerCase() ==
             name.trim().toLowerCase();

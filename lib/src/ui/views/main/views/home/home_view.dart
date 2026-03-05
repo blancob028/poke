@@ -3,6 +3,7 @@ import 'dart:ui';
 import 'package:poke/src/ui/views/main/views/home/home_view_model.dart';
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/widgets/icon_button_widget.dart';
+import 'package:poke/src/ui/widgets/text_button_widget.dart';
 import 'package:poke/src/core/constants/app_assets.dart';
 import 'package:poke/src/core/constants/app_icons.dart';
 import 'package:poke/src/ui/widgets/appbar_widget.dart';
@@ -89,7 +90,26 @@ class _HomeViewState extends State<HomeView> {
                   child: GetBuilder<HomeViewModel>(
                     id: "_pokemons_",
                     builder: (viewModel) {
-                      final items = viewModel.pokemons;
+                      var items = viewModel.pokemons.map((e) {
+                        return Map<String, dynamic>.from(e);
+                      }).toList();
+                      final filterTypes = viewModel.filterTypes;
+
+                      /// Filtrar items por tipos
+                      if (filterTypes.isNotEmpty) {
+                        items = items.where((poke) {
+                          final rawTypes = poke["types"];
+                          final types = rawTypes is List
+                              ? rawTypes
+                                    .whereType<Map<String, dynamic>>()
+                                    .toList()
+                              : <Map<String, dynamic>>[];
+                          return types.any(
+                            (x) => filterTypes.contains("${x["type"]?["name"]}"),
+                          );
+                        }).toList();
+                      }
+
                       return CustomScrollView(
                         controller: _scrollCtrl,
                         physics: const ClampingScrollPhysics(),
@@ -100,6 +120,41 @@ class _HomeViewState extends State<HomeView> {
                             pinned: true,
                             delegate: _BuildSearch(viewModel: viewModel),
                           ),
+
+                          /// Filter
+                          if (filterTypes.isNotEmpty) ...[
+                            SizedBox(height: context.height * 0.005).sliverBox,
+                            SliverPadding(
+                              padding: .symmetric(
+                                horizontal: context.width * 0.06,
+                              ),
+                              sliver: Row(
+                                children: [
+                                  Expanded(
+                                    child: TextWidget(
+                                      context.l10n.results_count(items.length),
+                                      style: context.font.bodyMedium,
+                                      color: context.color.onSurface.withValues(
+                                        alpha: 0.7,
+                                      ),
+                                    ),
+                                  ),
+                                  TextButtonWidget(
+                                    padding: .zero,
+                                    alignment: .center,
+                                    constraints: BoxConstraints(minHeight: 45),
+                                    text: context.l10n.clear_filters,
+                                    color: context.color.primary,
+                                    background: context.color.surface,
+                                    style: context.font.bodyMedium?.copyWith(
+                                      decoration: TextDecoration.underline,
+                                    ),
+                                    onTap: viewModel.onTapClearFilters,
+                                  ),
+                                ],
+                              ).sliverBox,
+                            ),
+                          ],
 
                           /// Loading
                           SizedBox(height: context.height * 0.03).sliverBox,
@@ -132,7 +187,9 @@ class _HomeViewState extends State<HomeView> {
                                 },
                                 itemBuilder: (context, index) {
                                   return _PokemonCard(
-                                    isFavorite: viewModel.isFavorite(items[index]),
+                                    isFavorite: viewModel.isFavorite(
+                                      items[index],
+                                    ),
                                     pokemon: items[index],
                                     onTap: viewModel.onTapDetail,
                                     onFavorite: viewModel.onTapFavorite,
@@ -241,7 +298,7 @@ class _BuildSearch extends SliverPersistentHeaderDelegate {
             icon: AppIcon.filter_2,
             background: context.color.surface,
             border: .all(color: context.color.onSurface.withValues(alpha: 0.5)),
-            onTap: () {},
+            onTap: viewModel.onTapFilter,
           ),
         ],
       ),
@@ -293,7 +350,12 @@ class _BuildEmpty extends StatelessWidget {
 }
 
 class _PokemonCard extends StatelessWidget {
-  const _PokemonCard({required this.isFavorite, required this.pokemon, this.onTap, this.onFavorite});
+  const _PokemonCard({
+    required this.isFavorite,
+    required this.pokemon,
+    this.onTap,
+    this.onFavorite,
+  });
   final bool isFavorite;
   final Map<String, dynamic> pokemon;
   final ValueChanged<Map<String, dynamic>>? onTap, onFavorite;

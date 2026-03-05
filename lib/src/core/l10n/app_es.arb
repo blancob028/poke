@@ -39,5 +39,11 @@
   "type_fairy": "Hada",
   "type_stellar": "Astral",
   "type_unknown": "Desconocido",
-  "type_shadow": "Sombra"
+  "type_shadow": "Sombra",
+  "filter_by_preferences": "Filtra por tus preferencias",
+  "filter_section_type": "Tipo",
+  "apply": "Aplicar",
+  "cancel": "Cancelar",
+  "results_count": "Se han encontrado {count} resultados",
+  "clear_filters": "Borrar filtros"
 }

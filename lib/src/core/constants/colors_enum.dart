@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 abstract class AppColors {
-  static const Color primary = Color(0xFF36A1DA);
+  static const Color primary = Color(0xFF1E88E5);
   /// Pokémon types colors
   static const Color typeNormal = Color(0xFFA8A878);
   static const Color typeNormalText = Colors.white;
