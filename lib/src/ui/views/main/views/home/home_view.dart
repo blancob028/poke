@@ -28,82 +28,87 @@ class HomeView extends StatelessWidget {
           child: SizedBox(
             width: context.width,
             height: context.height,
-            child: Column(
-              children: [
-                /// Search
-                _BuildSearch(viewModel: viewModel),
-
-                /// List
-                Expanded(
-                  child: GetBuilder<HomeViewModel>(
-                    id: "_pokemons_",
-                    builder: (viewModel) {
+            child: NotificationListener<ScrollUpdateNotification>(
+              onNotification: (notification) {
+                final metrics = notification.metrics;
+                if (metrics.pixels >= metrics.maxScrollExtent - 200) {
+                  viewModel.loadMore();
+                }
+                return true;
+              },
+              child: GetBuilder<HomeViewModel>(
+                id: "_pokemons_",
+                builder: (viewModel) {
+                  final items = viewModel.pokemons;
+                  return CustomScrollView(
+                    physics: const ClampingScrollPhysics(),
+                    slivers: [
+                      /// Search
+                      SizedBox(height: context.height * 0.01).sliverBox,
+                      SliverPersistentHeader(
+                        pinned: true,
+                        delegate: _BuildSearch(viewModel: viewModel),
+                      ),
+              
                       /// Loading
-                      if (viewModel.isLoading) {
-                        return Center(
+                      SizedBox(height: context.height * 0.03).sliverBox,
+                      if (viewModel.isLoading) ...[
+                        Container(
+                          alignment: .center,
+                          height: context.height * 0.5,
                           child: CircularProgressIndicator(
                             color: context.color.primary,
                           ),
-                        );
-                      }
-
-                      /// Empty
-                      final items = viewModel.pokemons;
-                      if (items.isEmpty) {
-                        return _BuildEmpty(
+                        ).sliverBox,
+                      ] else if (items.isEmpty) ...[
+                        _BuildEmpty(
                           isSearch: viewModel.searchCtrl.text.trim().isNotEmpty,
-                        );
-                      }
-
-                      return Column(
-                        children: [
-                          /// List
-                          Expanded(
-                            child: ListView.separated(
-                              itemCount: items.length,
-                              padding: .only(
-                                top: context.height * 0.02,
-                                left: context.width * 0.06,
-                                right: context.width * 0.06,
-                                bottom: context.height * 0.25,
-                              ),
-                              separatorBuilder: (context, index) {
-                                return SizedBox(height: context.height * 0.02);
-                              },
-                              itemBuilder: (context, index) {
-                                return _PokemonCard(
-                                  pokemon: items[index],
-                                  onTap: (value) {},
-                                  onFavorite: (value) {},
-                                );
-                              },
-                            ),
+                        ).sliverBox,
+                      ] else ...[
+                        /// List
+                        SliverPadding(
+                          padding: .symmetric(horizontal: context.width * 0.06),
+                          sliver: SliverList.separated(
+                            itemCount: items.length,
+                            separatorBuilder: (context, index) {
+                              return SizedBox(height: context.height * 0.02);
+                            },
+                            itemBuilder: (context, index) {
+                              return _PokemonCard(
+                                pokemon: items[index],
+                                onTap: (value) {},
+                                onFavorite: (value) {},
+                              );
+                            },
                           ),
-
-                          /// Refresh
-                          Obx(() {
-                            final isRefreshing = viewModel.isLoadRefreshing;
-                            if (!isRefreshing) return Container();
-                            return Padding(
-                              padding: .symmetric(
-                                vertical: context.height * 0.01,
-                              ),
-                              child: SizedBox(
-                                width: 25,
-                                height: 25,
+                        ),
+              
+                        /// Loading More
+                        SizedBox(height: context.height * 0.1).sliverBox,
+                        Obx(() {
+                          final isRefreshing = viewModel.isLoadRefreshing;
+                          return Visibility.maintain(
+                            visible: isRefreshing,
+                            child: Padding(
+                              padding: .symmetric(vertical: context.height * 0.01),
+                              child: Container(
+                                width: 50,
+                                height: 50,
+                                alignment: .center,
                                 child: CircularProgressIndicator(
                                   color: context.color.primary,
                                   strokeWidth: 2,
                                 ),
                               ),
-                            );
-                          }),
-                        ],
-                      );
-                    },
-                  ),
-                ),
-              ],
+                            ),
+                          );
+                        }).sliverBox,
+                        SizedBox(height: context.height * 0.01).sliverBox,
+                      ],
+                    ],
+                  );
+                },
+              ),
             ),
           ),
         ),
@@ -112,15 +117,29 @@ class HomeView extends StatelessWidget {
   }
 }
 
-class _BuildSearch extends StatelessWidget {
+class _BuildSearch extends SliverPersistentHeaderDelegate {
   const _BuildSearch({required this.viewModel});
   final HomeViewModel viewModel;
 
   @override
-  Widget build(BuildContext context) {
+  double get maxExtent => kToolbarHeight * 1.2;
+
+  @override
+  double get minExtent => kToolbarHeight * 1.2;
+
+  @override
+  bool shouldRebuild(oldDelegate) => true;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
     return Container(
-      height: kToolbarHeight * 1.2,
+      height: maxExtent,
       alignment: .center,
+      color: context.color.surface,
       padding: .symmetric(horizontal: context.width * 0.06),
       child: Row(
         children: [
@@ -156,7 +175,9 @@ class _BuildEmpty extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
+    return Container(
+      alignment: .center,
+      constraints: BoxConstraints(minHeight: context.height * 0.5),
       child: SingleChildScrollView(
         padding: .symmetric(horizontal: context.width * 0.06),
         child: Column(
@@ -316,7 +337,7 @@ class _PokemonCard extends StatelessWidget {
                     Positioned.fill(
                       child: IconWidget(
                         icon ?? AppIcon.diamon_2,
-                        size: 95,
+                        size: 90,
                         gradient: LinearGradient(
                           begin: .topLeft,
                           end: .bottomRight,

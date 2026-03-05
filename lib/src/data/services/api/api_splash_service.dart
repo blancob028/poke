@@ -6,7 +6,7 @@ class ApiSplashService {
 
   ///-| METHODs |-///
   Future<dynamic> getAllPokemons() async {
-    final res = await _api.get('/api/v2/pokemon', query: {'limit': 20});
+    final res = await _api.get('/api/v2/pokemon', query: {'limit': 30});
     return res.data;
   }
 

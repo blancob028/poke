@@ -13,9 +13,9 @@ class HomeRepository {
     return await _hive.getAllPokemons();
   }
 
-  Future<List<Map<String, dynamic>>> getPokemons() async {
+  Future<List<Map<String, dynamic>>> getPokemons({int offset = 0}) async {
     try {
-      final res = await _api.getPokemons();
+      final res = await _api.getPokemons(offset: offset);
 
       final rawResults = res['results'];
       final results = rawResults is List
@@ -33,7 +33,7 @@ class HomeRepository {
       );
 
       final items = details.whereType<Map<String, dynamic>>().toList();
-      if (items.isNotEmpty) await _hive.setAllPokemons(items);
+      if (items.isNotEmpty && offset == 0) await _hive.setAllPokemons(items);
       return items;
     } catch (_) {
       return <Map<String, dynamic>>[];

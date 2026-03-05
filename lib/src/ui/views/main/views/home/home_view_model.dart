@@ -14,6 +14,7 @@ class HomeViewModel extends GetxController {
   ///-| VARIABLES |-///
   List<Map<String, dynamic>> _allPokemons = [], _pokemons = [];
   bool _isLoading = false;
+  int _offset = 0;
 
   ///-| REACT. VARIABLES |-///
   final RxBool _isLoadRefreshing = false.obs;
@@ -22,6 +23,12 @@ class HomeViewModel extends GetxController {
   void onInit() {
     super.onInit();
     _searchCtrl = TextEditingController();
+  }
+
+  @override
+  void onClose() {
+    _searchCtrl.dispose();
+    super.onClose();
   }
 
   @override
@@ -64,6 +71,7 @@ class HomeViewModel extends GetxController {
     try {
       if (_isLoading) return;
       _isLoading = true;
+      _offset = 0;
       _allPokemons = [];
       _pokemons = [];
       update(["_pokemons_"]);
@@ -72,7 +80,6 @@ class HomeViewModel extends GetxController {
       if (cached.isNotEmpty) {
         _allPokemons = cached.map((e) => Map<String, dynamic>.from(e)).toList();
         _pokemons = cached.map((e) => Map<String, dynamic>.from(e)).toList();
-        await 1.delay();
       } else {
         final items = await _repo.getPokemons();
         if (items.isNotEmpty) {
@@ -82,11 +89,32 @@ class HomeViewModel extends GetxController {
           _pokemons = items.map((e) => Map<String, dynamic>.from(e)).toList();
         }
       }
-    } catch (e) {
-      print("Error loading pokemons: $e");
+    } catch (_) {
     } finally {
       _isLoading = false;
       update(["_pokemons_"]);
+    }
+  }
+
+  Future<void> loadMore() async {
+    try {
+      if (_isLoadRefreshing.value || _isLoading) return;
+      _isLoadRefreshing.value = true;
+      _offset += 30;
+
+      final items = await _repo.getPokemons(offset: _offset);
+      if (items.isNotEmpty) {
+        _allPokemons.addAll(items);
+        _pokemons.addAll(items);
+        update(["_pokemons_"]);
+      } else {
+        if (_offset >= 30) _offset -= 30;
+      }
+
+      await 500.milliseconds.delay();
+      _isLoadRefreshing.value = false;
+    } catch (_) {
+      _isLoadRefreshing.value = false;
     }
   }
 }
