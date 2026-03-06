@@ -47,5 +47,16 @@
   "results_count": "Se han encontrado {count} resultados",
   "clear_filters": "Borrar filtros",
   "favorites_empty_title": "No has marcado ningún Pokémon como favorito",
-  "favorites_empty_message": "Haz clic en el ícono de corazón de tus Pokémon favoritos y aparecerán aquí."
+  "favorites_empty_message": "Haz clic en el ícono de corazón de tus Pokémon favoritos y aparecerán aquí.",
+  "weight": "Peso",
+  "height": "Altura",
+  "species": "Especie",
+  "ability": "Habilidad",
+  "statistics": "Estadísticas",
+  "stat_hp": "Salud",
+  "stat_attack": "Ataque",
+  "stat_defense": "Defensa",
+  "stat_special_attack": "Ataque Especial",
+  "stat_special_defense": "Defensa Especial",
+  "stat_speed": "Velocidad"
 }
