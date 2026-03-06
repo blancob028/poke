@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:poke/src/data/repositories/main/main_repository.dart';
 import 'package:poke/src/core/constants/app_global.dart';
 import 'package:poke/src/core/routing/app_route.dart';
@@ -8,6 +10,7 @@ class MainViewModel extends GetxController {
   final MainRepository _repo;
 
   ///-| CONTROLLERS |-///
+  late StreamController<String> _streamRoute;
 
   ///-| SERVICES |-///
 
@@ -20,6 +23,7 @@ class MainViewModel extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _streamRoute = StreamController<String>.broadcast();
     _routes = [
       AppRoute.home,
       AppRoute.region,
@@ -33,9 +37,17 @@ class MainViewModel extends GetxController {
     super.onReady();
   }
 
+  @override
+  void onClose() {
+    super.onClose();
+    _streamRoute.close();
+  }
+
   ///-| GETs & SETs |-///
   int get indexNav => _indexNav.value;
+
   List<String> get routes => _routes;
+  Stream<String> get streamRoute => _streamRoute.stream;
 
   ///-| METHODs |-///
   void onTabTapped(int index) {
@@ -45,6 +57,11 @@ class MainViewModel extends GetxController {
   void onChangeRoute(String route) async {
     final index = _routes.indexWhere((x) => x == route);
     if (index >= 0) _indexNav.value = index;
+
+    /// Enviar la ruta actual al stream
+    _streamRoute.add(route);
+
+    /// Navegar a la ruta
     return Get.offNamed(route, id: AppGlobal.navMain);
   }
 

@@ -1,5 +1,7 @@
 import 'package:poke/src/data/repositories/main/home_repository.dart';
 import 'package:poke/src/ui/widgets/filter_sheet_widget.dart';
+import 'package:poke/src/ui/views/main/main_view_model.dart';
+import 'package:poke/src/core/routing/app_route.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -27,6 +29,7 @@ class HomeViewModel extends GetxController {
   void onInit() {
     super.onInit();
     _searchCtrl = TextEditingController();
+    _listenRoute();
   }
 
   @override
@@ -50,6 +53,15 @@ class HomeViewModel extends GetxController {
   List<String> get filterTypes => _filterTypes;
 
   ///-| METHODs |-///
+  void _listenRoute() {
+    try {
+      final mainViewModel = Get.find<MainViewModel>();
+      mainViewModel.streamRoute.listen((route) {
+        if (route == AppRoute.home) _loadData();
+      });
+    } catch (_) {}
+  }
+
   void search() {
     try {
       List<Map<String, dynamic>> results = [];
