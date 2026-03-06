@@ -138,7 +138,7 @@ class PokemonCardWidget extends StatelessWidget {
                   children: [
                     Positioned.fill(
                       child: IconWidget(
-                        icon ?? AppIcon.diamon_2,
+                        icon ?? AppIcon.normal,
                         size: 90,
                         gradient: LinearGradient(
                           begin: .topLeft,

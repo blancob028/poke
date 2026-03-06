@@ -46,7 +46,7 @@ class TypeChipWidget extends StatelessWidget {
               color: color ?? context.color.onSurface.withValues(alpha: 0.5),
             ),
             child: IconWidget(
-              icon ?? AppIcon.diamon_2,
+              icon ?? AppIcon.normal,
               size: 15,
               color:
                   background ?? context.color.onSurface.withValues(alpha: 0.1),

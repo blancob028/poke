@@ -118,7 +118,7 @@ class _BuildHeader extends StatelessWidget {
           /// ICON - GRADIENT
           Positioned.fill(
             child: IconWidget(
-              icon ?? AppIcon.diamon_2,
+              icon ?? AppIcon.normal,
               size: context.width * 0.5,
               gradient: LinearGradient(
                 begin: .topLeft,
@@ -318,7 +318,7 @@ class _BuildContent extends StatelessWidget {
                 child: _BaseChip(
                   title: context.l10n.weight,
                   value: "$weight kg",
-                  icon: AppIcon.diamon_2,
+                  icon: AppIcon.weight,
                 ),
               ),
               SizedBox(width: context.width * 0.04),
@@ -326,7 +326,7 @@ class _BuildContent extends StatelessWidget {
                 child: _BaseChip(
                   title: context.l10n.height,
                   value: "$height m",
-                  icon: AppIcon.diamon_2,
+                  icon: AppIcon.rule,
                 ),
               ),
             ],
@@ -340,7 +340,7 @@ class _BuildContent extends StatelessWidget {
                 child: _BaseChip(
                   title: context.l10n.species,
                   value: species,
-                  icon: AppIcon.diamon_2,
+                  icon: AppIcon.menu_3,
                 ),
               ),
               SizedBox(width: context.width * 0.04),
@@ -352,7 +352,7 @@ class _BuildContent extends StatelessWidget {
                           ?.toString()
                           .capitalizeFirst ??
                       "",
-                  icon: AppIcon.diamon_2,
+                  icon: AppIcon.pokeball,
                 ),
               ),
             ],

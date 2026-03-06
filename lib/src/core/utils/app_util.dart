@@ -131,25 +131,25 @@ abstract class AppUtil {
         "name": context.l10n.type_stellar,
         "background": AppColors.typeStellar,
         "color": AppColors.typeStellarText,
-        "icon": AppIcon.diamon_2,
+        "icon": AppIcon.normal,
       },
       "unknown" => <String, dynamic>{
         "name": context.l10n.type_unknown,
         "background": AppColors.typeUnknown,
         "color": AppColors.typeUnknownText,
-        "icon": AppIcon.diamon_2,
+        "icon": AppIcon.normal,
       },
       "shadow" => <String, dynamic>{
         "name": context.l10n.type_shadow,
         "background": AppColors.typeShadow,
         "color": AppColors.typeShadowText,
-        "icon": AppIcon.diamon_2,
+        "icon": AppIcon.normal,
       },
       _ => <String, dynamic>{
         "name": type,
         "background": AppColors.primary,
         "color": Colors.white,
-        "icon": AppIcon.diamon_2,
+        "icon": AppIcon.normal,
       },
     };
   }
