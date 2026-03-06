@@ -49,6 +49,28 @@ Las animaciones quedan a criterio del desarrollador. Algunas ideas:
 - **Regiones y Perfil:** Pantallas placeholder (“muy pronto”) con diseño coherente con el resto de la app.
 - **i18n:** Español e inglés (ARB en `lib/src/core/l10n/`); tema claro/oscuro según sistema.
 
+### Capturas de pantalla
+
+Las imágenes de la aplicación están en la carpeta [`sources/`](sources/).
+
+| Splash | Welcome (1) | Welcome (2) |
+|--------|-------------|-------------|
+| ![Splash](sources/splash.png) | ![Welcome 1](sources/welcome-1.png) | ![Welcome 2](sources/welcome-2.png) |
+
+*Welcome: onboarding "Todos los Pokémon en un solo lugar" y "Mantén tu Pokédex actualizada".*
+
+| Pokedex | Filtro por tipo | Detalle de Pokémon |
+|---------|-----------------|--------------------|
+| ![Pokedex](sources/pokedex.png) | ![Filtro](sources/filtro.png) | ![Detalle](sources/detalle-pokemon.png) |
+
+| Estadísticas | Favoritos | Regiones |
+|--------------|-----------|----------|
+| ![Estadísticas](sources/detalle-estadisticas.png) | ![Favoritos](sources/favoritos.png) | ![Regiones](sources/regiones.png) |
+
+| Perfil |
+|--------|
+| ![Perfil](sources/perfil.png) |
+
 ---
 
 ## Requerimientos de evaluación
@@ -146,7 +168,7 @@ A continuación se detallan las **instrucciones para correr el proyecto** en loc
 
 1. **Clonar el repositorio**
    ```bash
-   git clone <url-del-repositorio>
+   git clone https://github.com/blancob028/poke
    cd poke
    ```
 
