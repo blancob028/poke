@@ -2,7 +2,9 @@ import 'package:poke/src/ui/views/main/views/favorites/favorites_view_model.dart
 import 'package:poke/src/core/extensions/context_extension.dart';
 import 'package:poke/src/ui/widgets/pokemon_card_widget.dart';
 import 'package:poke/src/core/constants/app_assets.dart';
+import 'package:poke/src/core/constants/app_icons.dart';
 import 'package:poke/src/ui/widgets/appbar_widget.dart';
+import 'package:poke/src/ui/widgets/icon_widget.dart';
 import 'package:poke/src/ui/widgets/text_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -49,11 +51,18 @@ class FavoritesView extends StatelessWidget {
                           return SizedBox(height: context.height * 0.02);
                         },
                         itemBuilder: (context, index) {
-                          return PokemonCardWidget(
-                            isFavorite: true,
-                            pokemon: items[index],
-                            onTap: viewModel.onTapDetail,
-                            onFavorite: viewModel.onTapFavorite,
+                          final data = items[index];
+                          final name = data["name"]?.toString();
+                          return Dismissible(
+                            key: ValueKey(name ?? "$index"),
+                            direction: .endToStart,
+                            background: _DismissBackground(),
+                            onDismissed: (_) => viewModel.onDeleteItem(data),
+                            child: PokemonCardWidget(
+                              pokemon: data,
+                              isFavorite: true,
+                              onTap: viewModel.onTapDetail,
+                            ),
                           );
                         },
                       ),
@@ -66,6 +75,21 @@ class FavoritesView extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _DismissBackground extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      alignment: .centerRight,
+      padding: .only(right: context.width * 0.04),
+      decoration: BoxDecoration(
+        borderRadius: .circular(16),
+        color: Colors.red.shade400,
+      ),
+      child: IconWidget(AppIcon.trash, size: 28, color: Colors.white),
     );
   }
 }
@@ -87,7 +111,7 @@ class _FavoritesEmpty extends StatelessWidget {
             ),
             SizedBox(height: context.height * 0.03),
             TextWidget(
-              context.l10n.error_title,
+              context.l10n.favorites_empty_title,
               textAlign: .center,
               fontWeight: .w500,
               color: context.color.onSurface,
@@ -95,7 +119,7 @@ class _FavoritesEmpty extends StatelessWidget {
             ),
             SizedBox(height: context.height * 0.02),
             TextWidget(
-              context.l10n.search_empty_message,
+              context.l10n.favorites_empty_message,
               textAlign: .center,
               style: context.font.bodyMedium,
               color: context.color.onSurface,

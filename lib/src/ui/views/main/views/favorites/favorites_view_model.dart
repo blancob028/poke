@@ -34,7 +34,7 @@ class FavoritesViewModel extends GetxController {
   ///-| METHODs |-///
   void onTapDetail(Map<String, dynamic> pokemon) {}
 
-  Future<void> onTapFavorite(Map<String, dynamic> pokemon) async {
+  Future<void> onDeleteItem(Map<String, dynamic> pokemon) async {
     try {
       final name = pokemon["name"]?.toString() ?? "";
       if (name.trim().isEmpty) return;
@@ -43,11 +43,7 @@ class FavoritesViewModel extends GetxController {
         return (x["name"]?.toString() ?? "").trim().toLowerCase() ==
             name.trim().toLowerCase();
       });
-      if (index >= 0) {
-        _favorites.removeAt(index);
-      } else {
-        _favorites.add(Map<String, dynamic>.from(pokemon));
-      }
+      if (index >= 0) _favorites.removeAt(index);
 
       /// Guardar localmente
       _repo.setLocalFavorites(_favorites);

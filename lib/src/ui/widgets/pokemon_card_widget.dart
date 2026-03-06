@@ -164,38 +164,42 @@ class PokemonCardWidget extends StatelessWidget {
                         ),
                       ),
                     ),
-                    Positioned(
-                      top: context.height * 0.005,
-                      right: context.width * 0.01,
-                      child: ClipRRect(
-                        borderRadius: .circular(100),
-                        child: BackdropFilter(
-                          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-                          child: IconButtonWidget(
-                            icon: AppIcon.heart_2,
-                            size: 20,
-                            width: 30,
-                            height: 30,
-                            color: isFavorite
-                                ? Colors.red
-                                : context.color.surface.withValues(alpha: 0.3),
-                            background: isFavorite
-                                ? Colors.red.withValues(alpha: 0.25)
-                                : context.color.onSurface.withValues(
-                                    alpha: 0.1,
-                                  ),
-                            border: .all(
+                    if (onFavorite != null) ...[
+                      Positioned(
+                        top: context.height * 0.005,
+                        right: context.width * 0.01,
+                        child: ClipRRect(
+                          borderRadius: .circular(100),
+                          child: BackdropFilter(
+                            filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+                            child: IconButtonWidget(
+                              icon: AppIcon.heart_2,
+                              size: 20,
+                              width: 30,
+                              height: 30,
                               color: isFavorite
+                                  ? Colors.red
+                                  : context.color.surface.withValues(
+                                      alpha: 0.3,
+                                    ),
+                              background: isFavorite
                                   ? Colors.red.withValues(alpha: 0.25)
                                   : context.color.onSurface.withValues(
                                       alpha: 0.1,
                                     ),
+                              border: .all(
+                                color: isFavorite
+                                    ? Colors.red.withValues(alpha: 0.25)
+                                    : context.color.onSurface.withValues(
+                                        alpha: 0.1,
+                                      ),
+                              ),
+                              onTap: () => onFavorite?.call(pokemon),
                             ),
-                            onTap: () => onFavorite?.call(pokemon),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ],
                 ),
               ),

@@ -185,5 +185,13 @@
   "clear_filters": "Clear filters",
   "@clear_filters": {
     "description": "Button or action to remove applied filters."
+  },
+  "favorites_empty_title": "You haven't marked any Pokémon as favorite",
+  "@favorites_empty_title": {
+    "description": "Title when the favorites list is empty."
+  },
+  "favorites_empty_message": "Tap the heart icon on your favorite Pokémon and they will appear here.",
+  "@favorites_empty_message": {
+    "description": "Message when the favorites list is empty."
   }
 }
