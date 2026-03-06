@@ -334,4 +334,4 @@ Se aplicaron las siguientes capas de seguridad y buenas prácticas:
 
 ## Licencia
 
-*(Indicar si el proyecto es de uso libre o bajo alguna licencia específica.)*
+Este proyecto es de **uso libre**. Puedes usarlo, modificarlo y distribuirlo según tus necesidades.
