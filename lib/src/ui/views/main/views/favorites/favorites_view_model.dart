@@ -1,4 +1,6 @@
 import 'package:poke/src/data/repositories/main/favorites_repository.dart';
+import 'package:poke/src/core/routing/app_route.dart';
+import 'package:poke/src/core/utils/app_util.dart';
 import 'package:get/get.dart';
 
 class FavoritesViewModel extends GetxController {
@@ -32,7 +34,17 @@ class FavoritesViewModel extends GetxController {
   List<Map<String, dynamic>> get favorites => _favorites;
 
   ///-| METHODs |-///
-  void onTapDetail(Map<String, dynamic> pokemon) {}
+  void onTapDetail(Map<String, dynamic> pokemon) async {
+    final res = await Get.toNamed(
+      AppRoute.pokemonDetail,
+      arguments: {"pokemon": pokemon},
+    );
+
+    if (res != null) {
+      final refresh = AppUtil.toBool(res["refresh"]) ?? false; 
+      if (refresh) _loadFavorites();
+    }
+  }
 
   Future<void> onDeleteItem(Map<String, dynamic> pokemon) async {
     try {

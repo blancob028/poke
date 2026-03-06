@@ -2,6 +2,7 @@ import 'package:poke/src/data/repositories/main/home_repository.dart';
 import 'package:poke/src/ui/widgets/filter_sheet_widget.dart';
 import 'package:poke/src/ui/views/main/main_view_model.dart';
 import 'package:poke/src/core/routing/app_route.dart';
+import 'package:poke/src/core/utils/app_util.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -105,7 +106,17 @@ class HomeViewModel extends GetxController {
     update(["_pokemons_"]);
   }
 
-  void onTapDetail(Map<String, dynamic> pokemon) {}
+  void onTapDetail(Map<String, dynamic> pokemon) async {
+    final res = await Get.toNamed(
+      AppRoute.pokemonDetail,
+      arguments: {"pokemon": pokemon},
+    );
+
+    if (res != null) {
+      final refresh = AppUtil.toBool(res["refresh"]) ?? false; 
+      if (refresh) _loadData();
+    }
+  }
 
   bool isFavorite(Map<String, dynamic> pokemon) {
     try {

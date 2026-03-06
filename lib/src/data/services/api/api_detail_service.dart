@@ -5,8 +5,8 @@ class ApiDetailService {
   final ApiService _api;
 
   ///-| METHODs |-///
-  Future<dynamic> getPokemon(String name) async {
-    final res = await _api.get('/api/v2/pokemon/$name');
+  Future<dynamic> getInfoPokemon(String name) async {
+    final res = await _api.get('/api/v2/pokemon-species/$name');
     return res.data;
   }
 }
